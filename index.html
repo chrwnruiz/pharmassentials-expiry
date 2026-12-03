@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#E3DFDB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link
+    id="appleTouchIconLink"
+    rel="apple-touch-icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23ffffff'/%3E%3Cpath d='M183 145C183 96 215 64 256 64C297 64 329 96 329 145' fill='none' stroke='%2396C92D' stroke-width='32' stroke-linecap='round'/%3E%3Cpath d='M132 162C134 150 144 141 157 141H355C368 141 378 150 380 162L416 410C419 433 401 454 377 454H135C111 454 93 433 96 410L132 162Z' fill='%2396C92D'/%3E%3Ccircle cx='239' cy='207' r='11.5' fill='%23D44D78'/%3E%3Ccircle cx='209' cy='237' r='9' fill='%23D44D78'/%3E%3Ccircle cx='284' cy='224' r='7.5' fill='%23D44D78'/%3E%3Cpath d='M183 371C181 290 239 239 324 222C337 303 286 367 196 378C190 379 183%20376 183 371Z' fill='%23D44D78'/%3E%3Cpath d='M190 367L299%20260' stroke='%238EC326' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <title>PHARMASSENTIALS — Edit Hub</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#96C92D',
+              magenta: '#D44D78',
+              terracotta: '#E25B3A',
+              cobalt: '#2B59FF',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ios-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Cool Slate-Blue Editorial Palette (Differentiates Edit Hub from Ordering App) */
+      --bg-canvas: #EFF2F7;
+      --bg-hero-stage: linear-gradient(180deg, #D5E0F2 0%, #E3EAF5 68%, #EFF2F7 100%);
+      --bg-card: #FFFFFF;
+      --bg-subcard: #E4E9F2;
+      --border-card: rgba(15, 23, 42, 0.07);
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #7C8BA1;
+      --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+
+      /* Floating Glass Controls & Dock */
+      --glass-circle-bg: rgba(255, 255, 255, 0.72);
+      --glass-circle-border: rgba(255, 255, 255, 0.9);
+      --ios27-nav-bg: rgba(255, 255, 255, 0.8);
+      --ios27-nav-border: rgba(255, 255, 255, 0.95);
+      --ios27-nav-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      --ios27-pill-bg: #1E3A8A;
+      --ios27-nav-icon-idle: #1E293B;
+      --ios27-nav-icon-active: #FFFFFF;
+    }
+
+    html.dark {
+      --bg-canvas: #0B0F17;
+      --bg-hero-stage: linear-gradient(180deg, #162033 0%, #101726 70%, #0B0F17 100%);
+      --bg-card: #131A29;
+      --bg-subcard: #1E273B;
+      --border-card: rgba(255, 255, 255, 0.09);
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #64748B;
+      --card-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+
+      --glass-circle-bg: rgba(24, 34, 54, 0.74);
+      --glass-circle-border: rgba(255, 255, 255, 0.16);
+      --ios27-nav-bg: rgba(19, 26, 41, 0.78);
+      --ios27-nav-border: rgba(255, 255, 255, 0.16);
+      --ios27-nav-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.65);
+      --ios27-pill-bg: #3B82F6;
+      --ios27-nav-icon-idle: #CBD5E1;
+      --ios27-nav-icon-active: #FFFFFF;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      overscroll-behavior-y: contain;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-frame {
+      background-color: var(--bg-canvas);
+      border-color: var(--border-card);
+    }
+
+    .soft-card {
+      background: var(--bg-card);
+      border-radius: 26px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--card-shadow);
+    }
+
+    .soft-card-sm {
+      background: var(--bg-card);
+      border-radius: 22px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--card-shadow);
+    }
+
+    .sub-surface {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+    }
+
+    .adaptive-title { color: var(--text-main); }
+    .adaptive-sub { color: var(--text-sub); }
+    .adaptive-muted { color: var(--text-muted); }
+    .adaptive-divider { border-color: var(--border-card); }
+
+    .product-card-fast {
+      background: var(--bg-card);
+      border-radius: 22px;
+      border: 1px solid var(--border-card);
+      box-shadow: 0 3px 10px -2px rgba(20, 20, 20, 0.04);
+      contain: content;
+      content-visibility: auto;
+      contain-intrinsic-size: 86px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Full-Bleed Editorial Hero Stage (Flush Behind Status Bar) */
+    .editorial-hero-stage {
+      background: var(--bg-hero-stage);
+      margin-left: -1rem;
+      margin-right: -1rem;
+      margin-top: 0 !important;
+      padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+
+    .editorial-circle-btn {
+      background: var(--glass-circle-bg);
+      backdrop-filter: blur(8px) saturate(140%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      border: 1px solid var(--glass-circle-border);
+      box-shadow: 0 4px 12px rgba(20, 20, 20, 0.05);
+      transform: translateZ(0);
+    }
+
+    /* Editorial Collection Cards */
+    .collection-tile-card {
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      contain: layout paint;
+      box-shadow: 0 8px 20px -10px rgba(20, 20, 20, 0.12);
+    }
+
+    /* Editorial Collection Cards */
+    .collection-tile-card {
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      box-shadow: 0 10px 24px -10px rgba(20, 20, 20, 0.14);
+    }
+
+    .collection-scrim {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(15, 15, 18, 0.68) 100%);
+    }
+
+    /* Full-Bleed Category Detail Stage */
+    .detail-hero-stage {
+      margin-left: -1rem;
+      margin-right: -1rem;
+      margin-top: 0 !important;
+      padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      animation: detailStageEnter 0.32s var(--spring-ease) forwards;
+    }
+
+    /* Fixed Floating Liquid Glass Top Bar for Category Detail View */
+    .sticky-glass-top-bar {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      margin-left: auto;
+      margin-right: auto;
+      width: 92%;
+      max-width: 412px;
+      z-index: 65;
+      pointer-events: none;
+    }
+
+    .sticky-glass-pill {
+      background: var(--ios27-nav-bg);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      border: 1px solid var(--ios27-nav-border);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      pointer-events: auto;
+      transform: translateZ(0);
+    }
+
+    .scroll-title-pill {
+      transition: opacity 0.22s var(--spring-ease), transform 0.26s var(--spring-ease);
+      will-change: opacity, transform;
+    }
+    .scroll-title-pill.is-hidden {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.94);
+      pointer-events: none;
+    }
+    .scroll-title-pill.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .hero-carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .hero-carousel-flex {
+      display: flex;
+      width: 100%;
+      transition: transform 0.48s var(--spring-ease);
+      will-change: transform;
+    }
+    .hero-carousel-slide {
+      width: 100%;
+      flex: 0 0 100%;
+      min-width: 100%;
+    }
+
+    @keyframes detailStageEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, -16px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .apple-music-fade {
+      background: linear-gradient(180deg, rgba(243, 242, 240, 0) 0%, rgba(243, 242, 240, 0.72) 55%, var(--bg-canvas) 100%);
+    }
+
+    html.dark .apple-music-fade {
+      background: linear-gradient(180deg, rgba(14, 14, 16, 0) 0%, rgba(14, 14, 16, 0.76) 55%, var(--bg-canvas) 100%);
+    }
+
+    /* Floating Multi-Select Dock Right Above Bottom Navigation Bar */
+    #multiSelectFloatingDock {
+      position: fixed;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      margin-left: auto;
+      margin-right: auto;
+      z-index: 65;
+      width: 92%;
+      max-width: 412px;
+      animation: floatDockUp 0.24s var(--spring-ease) forwards;
+    }
+
+    @keyframes floatDockUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* iOS 27 Liquid Glass Floating Dock */
+    .ios27-nav-glass {
+      background: var(--ios27-nav-bg);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      border: 1px solid var(--ios27-nav-border);
+      box-shadow: var(--ios27-nav-shadow);
+      transform: translateZ(0);
+    }
+
+    .nav-pill-indicator {
+      background: var(--ios27-pill-bg);
+      transition: transform 0.34s var(--ios-bounce);
+      will-change: transform;
+    }
+
+    .nav-item-active {
+      color: var(--ios27-nav-icon-active);
+      font-weight: 800;
+    }
+
+    .nav-item-idle {
+      color: var(--ios27-nav-icon-idle);
+      font-weight: 700;
+    }
+
+    .view-panel {
+      will-change: transform, opacity;
+    }
+    .view-panel.hidden-view {
+      display: none;
+    }
+    .view-panel.entering-right {
+      animation: iosSlideFromRight 0.3s var(--spring-ease) forwards;
+    }
+    .view-panel.entering-left {
+      animation: iosSlideFromLeft 0.3s var(--spring-ease) forwards;
+    }
+
+    @keyframes iosSlideFromRight {
+      from {
+        opacity: 0;
+        transform: translate3d(20px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes iosSlideFromLeft {
+      from {
+        opacity: 0;
+        transform: translate3d(-20px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes iosAppLaunch {
+      from {
+        opacity: 0;
+        transform: scale(0.975) translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+
+    .app-launch-anim {
+      animation: iosAppLaunch 0.44s var(--spring-ease) forwards;
+    }
+
+    .ios-press {
+      transition: transform 0.14s var(--spring-ease);
+    }
+    .ios-press:active {
+      transform: scale(0.96);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bottomNavDock {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      margin-left: auto;
+      margin-right: auto;
+      z-index: 60;
+      width: 92%;
+      max-width: 412px;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex justify-center antialiased selection:bg-[#E25B3A]/20">
+
+  <!-- Phone-Size Container -->
+  <div class="app-frame app-launch-anim w-full max-w-[440px] min-h-screen flex flex-col relative sm:shadow-2xl sm:border-x">
+
+    <!-- Floating Pill Toast -->
+    <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[95] flex flex-col items-center gap-2 w-full max-w-[380px] px-4 pointer-events-none"></div>
+
+    <!-- Main Scrollable Viewport (No space-y on main so full headers stay 100% flush at y=0) -->
+    <main class="flex-1 px-4 pb-32">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: HOME (Auto Hero Carousel + Collections + Quick)    -->
+      <!-- ========================================================= -->
+      <section id="viewHome" class="view-panel space-y-5">
+
+        <!-- Full-Bleed Editorial Hero Stage (Flush Behind Status Bar) -->
+        <div id="homeHeroStage" class="editorial-hero-stage px-5 pb-6">
+          <!-- Spacer matching Persistent Fixed Top Controls -->
+          <div class="w-full h-11"></div>
+
+          <!-- Automatic 4-Slide Smooth Hero Carousel -->
+          <div id="heroCarouselTrack" class="hero-carousel-viewport mt-4 pt-1 pb-1 min-h-[132px]">
+            <div id="heroCarouselFlex" class="hero-carousel-flex">
+              <!-- Slide 0: Welcome -->
+              <div data-slide="0" class="hero-carousel-slide flex items-end justify-between gap-2">
+                <div class="relative z-20 max-w-[66%] space-y-1.5">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 text-[10px] font-extrabold text-[#1E3A8A] dark:text-blue-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2B59FF]"></span>
+                    <span id="homeTodayDate">EDIT HUB • ADMIN</span>
+                  </div>
+                  <h1 id="homeGreetingTitle" class="text-[31px] font-extrabold tracking-tight adaptive-title leading-[1.06]">
+                    Good Day! 👋
+                  </h1>
+                  <p id="homeGreetingText" class="text-xs font-semibold adaptive-sub leading-snug">
+                    Two-way expiry, category &amp; supplier editor
+                  </p>
+                </div>
+
+                <div class="w-30 h-30 shrink-0 flex items-center justify-center pointer-events-none -mr-1">
+                  <svg class="w-28 h-28" viewBox="0 0 140 140" fill="none">
+                    <ellipse cx="70" cy="122" rx="40" ry="7" fill="rgba(20,20,20,0.12)"/>
+                    <rect x="30" y="34" width="80" height="80" rx="22" fill="#2B59FF"/>
+                    <rect x="63" y="54" width="14" height="40" rx="5" fill="#FFFFFF"/>
+                    <rect x="50" y="67" width="40" height="14" rx="5" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Slide 1: Total Inventory & Blank Expiries -->
+              <div data-slide="1" class="hero-carousel-slide flex items-end justify-between gap-2">
+                <div class="relative z-20 max-w-[66%] space-y-1.5">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/75 dark:bg-white/10 text-[10px] font-bold adaptive-sub">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E25B3A]"></span>
+                    <span>MAIN SHEET Live</span>
+                  </div>
+                  <h2 id="heroTotalItemsCount" class="text-[34px] font-extrabold tracking-tight adaptive-title leading-[1.04] tabular-nums">
+                    0 Items
+                  </h2>
+                  <p class="text-xs font-semibold adaptive-sub leading-snug">
+                    Tap any product to update expiry, category or shop
+                  </p>
+                </div>
+
+                <div class="w-30 h-30 shrink-0 flex items-center justify-center pointer-events-none -mr-1">
+                  <svg class="w-28 h-28" viewBox="0 0 140 140" fill="none">
+                    <ellipse cx="72" cy="122" rx="42" ry="8" fill="rgba(20,20,20,0.14)"/>
+                    <g transform="rotate(-24 70 68)">
+                      <rect x="22" y="44" width="96" height="44" rx="22" fill="#2B59FF"/>
+                      <path d="M22 66C22 53.8 31.8 44 44 44H70V88H44C31.8 88 22 78.2 22 66Z" fill="#1D44D8"/>
+                      <path d="M70 44H96C108.2 44 118 53.8 118 66C118 78.2 108.2 88 96 88H70V44Z" fill="#FAF9F6"/>
+                      <path d="M36 52H60" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Slide 2: Bulk Assign Tip -->
+              <div data-slide="2" class="hero-carousel-slide flex items-end justify-between gap-2">
+                <div class="relative z-20 max-w-[68%] space-y-1.5">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/75 dark:bg-white/10 text-[10px] font-bold adaptive-sub">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E25B3A]"></span>
+                    <span>Bulk Action</span>
+                  </div>
+                  <h2 class="text-[24px] font-extrabold tracking-tight adaptive-title leading-[1.12]">
+                    Assigning Suppliers?
+                  </h2>
+                  <p class="text-xs font-semibold adaptive-sub leading-snug">
+                    Long-press any product to <strong class="adaptive-title">Multi-Select</strong> &amp; assign shops fast!
+                  </p>
+                </div>
+
+                <div class="w-30 h-30 shrink-0 flex items-center justify-center pointer-events-none -mr-1">
+                  <svg class="w-28 h-28" viewBox="0 0 140 140" fill="none">
+                    <ellipse cx="70" cy="122" rx="40" ry="7" fill="rgba(20,20,20,0.12)"/>
+                    <rect x="24" y="28" width="40" height="40" rx="12" fill="#E25B3A"/>
+                    <rect x="74" y="28" width="40" height="40" rx="12" fill="#141414"/>
+                    <rect x="24" y="76" width="40" height="40" rx="12" fill="#96C92D"/>
+                    <rect x="74" y="76" width="40" height="40" rx="12" fill="#2B59FF"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Slide 3: Random Daily Edit Hub Tip -->
+              <div data-slide="3" class="hero-carousel-slide flex items-end justify-between gap-2">
+                <div class="relative z-20 max-w-[68%] space-y-1.5">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/75 dark:bg-white/10 text-[10px] font-bold adaptive-sub">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span id="randomTipBadge">Random Tip</span>
+                  </div>
+                  <h2 id="randomTipTitle" class="text-[23px] font-extrabold tracking-tight adaptive-title leading-[1.12]">
+                    Filter Blank Expiries!
+                  </h2>
+                  <p id="randomTipBody" class="text-xs font-semibold adaptive-sub leading-snug">
+                    Pindutin ang calendar badge sa itaas para makita agad ang mga gamot na wala pang expiry.
+                  </p>
+                </div>
+
+                <div class="w-30 h-30 shrink-0 flex items-center justify-center pointer-events-none -mr-1">
+                  <svg class="w-28 h-28" viewBox="0 0 140 140" fill="none">
+                    <ellipse cx="70" cy="122" rx="38" ry="7" fill="rgba(20,20,20,0.12)"/>
+                    <circle cx="70" cy="58" r="30" fill="#F59E0B"/>
+                    <path d="M58 84H82L79 98H61L58 84Z" fill="#141414"/>
+                    <rect x="63" y="101" width="14" height="5" rx="2.5" fill="#57534E"/>
+                    <path d="M58 46C61 40 68 38 74 40" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Integrated Glass Search Bar + Live Predictions -->
+          <div class="mt-3 relative z-30">
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 adaptive-muted absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="homeSearchInput"
+                type="search"
+                enterkeyhint="search"
+                autocomplete="off"
+                placeholder="Search gamot, expiry, o supplier..."
+                class="w-full pl-11 pr-20 py-3 text-xs font-bold rounded-full bg-white/85 dark:bg-zinc-900/85 border border-white dark:border-white/10 focus:border-[#2B59FF] outline-none adaptive-title placeholder:text-slate-400 shadow-xs"
+              />
+              <button
+                id="homeSearchGoBtn"
+                type="button"
+                class="ios-press absolute right-1.5 px-3.5 py-1.5 rounded-full bg-[#1E3A8A] dark:bg-[#3B82F6] text-white text-[11px] font-extrabold"
+              >
+                Search
+              </button>
+            </div>
+            <div id="homeSearchPredictions" class="hidden absolute left-0 right-0 mt-1.5 soft-card-sm p-1.5 shadow-2xl max-h-56 overflow-y-auto z-40 divide-y adaptive-divider"></div>
+          </div>
+
+          <!-- Interactive Carousel Pagination Dots -->
+          <div id="heroCarouselDots" class="flex items-center justify-center gap-1.5 mt-4">
+            <button type="button" data-dot="0" aria-label="Slide 1" class="hero-dot w-5 h-1.5 rounded-full bg-[#141414] dark:bg-white transition-all"></button>
+            <button type="button" data-dot="1" aria-label="Slide 2" class="hero-dot w-1.5 h-1.5 rounded-full bg-[#141414]/25 dark:bg-white/25 transition-all"></button>
+            <button type="button" data-dot="2" aria-label="Slide 3" class="hero-dot w-1.5 h-1.5 rounded-full bg-[#141414]/25 dark:bg-white/25 transition-all"></button>
+            <button type="button" data-dot="3" aria-label="Slide 4" class="hero-dot w-1.5 h-1.5 rounded-full bg-[#141414]/25 dark:bg-white/25 transition-all"></button>
+          </div>
+        </div>
+
+        <!-- Quick Action Horizontal Cards ("Top Trends" Style) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[18px] font-extrabold adaptive-title tracking-tight">
+              Quick Actions
+            </h2>
+            <span class="text-xs font-bold adaptive-muted">Edit Hub</span>
+          </div>
+
+          <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+            <button
+              type="button"
+              id="quickTileAllProducts"
+              class="ios-press soft-card-sm p-3 w-[235px] shrink-0 flex items-center gap-3 text-left"
+            >
+              <div class="w-14 h-14 rounded-2xl bg-[#2B59FF] text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-extrabold adaptive-title truncate">All Products</p>
+                <p id="tileTotalCountText" class="text-xs font-medium adaptive-muted mt-0.5 tabular-nums">0 items</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              id="quickTileAddNew"
+              class="ios-press soft-card-sm p-3 w-[235px] shrink-0 flex items-center gap-3 text-left"
+            >
+              <div class="w-14 h-14 rounded-2xl bg-[#E25B3A] text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-extrabold adaptive-title truncate">Add Product</p>
+                <p class="text-xs font-medium adaptive-muted mt-0.5">+ MAIN SHEET</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              id="quickTileSettings"
+              class="ios-press soft-card-sm p-3 w-[235px] shrink-0 flex items-center gap-3 text-left"
+            >
+              <div class="w-14 h-14 rounded-2xl bg-[#141414] dark:bg-white text-white dark:text-[#141414] flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-extrabold adaptive-title truncate">Settings</p>
+                <p class="text-xs font-medium adaptive-muted mt-0.5">Categories &amp; Shops</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories Section ("New Collections" 2-Column Editorial Grid) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[18px] font-extrabold adaptive-title tracking-tight">
+              Categories
+            </h2>
+            <button
+              id="viewAllCategoriesBtn"
+              type="button"
+              class="ios-press text-xs font-bold adaptive-sub hover:adaptive-title"
+            >
+              Show all
+            </button>
+          </div>
+
+          <div id="homeCategoriesGrid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: PRODUCTS LIST (Sculptural Full Header + Multi-Select) -->
+      <!-- ========================================================= -->
+      <section id="viewProducts" class="view-panel hidden-view">
+
+        <!-- Full-Bleed Sculptural Detail Header (100% Flush at Top y=0) -->
+        <div id="categoryAlbumHeader" class="hidden detail-hero-stage"></div>
+
+        <!-- Standard Top Bar (Active when viewing ALL Categories) -->
+        <div id="standardProductsTopBar" class="flex items-center justify-between" style="padding-top: calc(64px + env(safe-area-inset-top, 0px));">
+          <div>
+            <p class="text-[11px] font-semibold adaptive-muted">Tap to Edit • Hold to Multi-Select</p>
+            <h2 class="text-[22px] font-extrabold adaptive-title tracking-tight">All Products</h2>
+          </div>
+
+          <span id="productsCountText" class="px-3.5 py-1.5 rounded-full soft-card-sm text-xs font-bold adaptive-sub tabular-nums">
+            0 items
+          </span>
+        </div>
+
+        <div class="space-y-3 mt-3">
+          <!-- Top Search Bar & Blank Expiry Filter + Live Predictions -->
+          <div class="soft-card-sm p-2 space-y-2 relative z-30">
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 adaptive-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                enterkeyhint="search"
+                autocomplete="off"
+                placeholder="Search gamot, expiry, o supplier..."
+                class="sub-surface w-full pl-10 pr-10 py-2.5 text-sm font-semibold rounded-[16px] focus:border-[#2B59FF] outline-none transition adaptive-title placeholder:text-slate-400"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                aria-label="Clear search"
+                class="hidden ios-press absolute right-2 adaptive-sub p-1.5 rounded-full sub-surface"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div id="productsSearchPredictions" class="hidden pt-1 border-t adaptive-divider max-h-52 overflow-y-auto divide-y adaptive-divider"></div>
+
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1"></div>
+              <button
+                id="blankFilterBtn"
+                type="button"
+                class="ios-press px-3 py-1 rounded-full sub-surface text-[11px] font-bold adaptive-sub shrink-0"
+              >
+                Blank Exp
+              </button>
+            </div>
+          </div>
+
+          <!-- Product List -->
+          <div id="itemsListContainer" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: ADD NEW PRODUCT TO MAIN SHEET                      -->
+      <!-- ========================================================= -->
+      <section id="viewAdd" class="view-panel hidden-view space-y-3.5" style="padding-top: calc(64px + env(safe-area-inset-top, 0px));">
+        <div class="soft-card p-5 space-y-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#E25B3A]">New Inventory Entry</span>
+            <h2 class="text-lg font-extrabold adaptive-title mt-0.5">Add Product to MAIN SHEET</h2>
+            <p class="text-xs adaptive-sub mt-0.5">Direktang idadagdag sa Columns I, J, K, at L ng Google Sheet.</p>
+          </div>
+
+          <form id="addNewProductForm" class="space-y-3.5">
+            <div>
+              <label for="newProdName" class="block text-xs font-bold adaptive-sub mb-1">Medicine / Product Name *</label>
+              <input
+                id="newProdName"
+                type="text"
+                required
+                placeholder="e.g., BIOGESIC 500MG TABLET"
+                class="sub-surface w-full px-3.5 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="newProdCategory" class="block text-xs font-bold adaptive-sub mb-1">Category (Col I)</label>
+                <select
+                  id="newProdCategory"
+                  class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+                ></select>
+              </div>
+
+              <div>
+                <label for="newProdSupplier" class="block text-xs font-bold adaptive-sub mb-1">Supplier / Shop (Col L)</label>
+                <select
+                  id="newProdSupplier"
+                  class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+                ></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold adaptive-sub mb-1">Expiry Date (Col K — Optional)</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <select
+                  id="newProdMonth"
+                  class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+                >
+                  <option value="">Month (Optional)</option>
+                  <option value="Jan">Jan</option>
+                  <option value="Feb">Feb</option>
+                  <option value="Mar">Mar</option>
+                  <option value="Apr">Apr</option>
+                  <option value="May">May</option>
+                  <option value="Jun">Jun</option>
+                  <option value="Jul">Jul</option>
+                  <option value="Aug">Aug</option>
+                  <option value="Sep">Sep</option>
+                  <option value="Oct">Oct</option>
+                  <option value="Nov">Nov</option>
+                  <option value="Dec">Dec</option>
+                </select>
+
+                <select
+                  id="newProdYear"
+                  class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+                >
+                  <option value="">Year (Optional)</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              id="addNewProdSubmitBtn"
+              type="submit"
+              class="ios-press w-full py-3.5 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] font-extrabold text-sm shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>Save Product to MAIN SHEET</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: SETTINGS (Display Mode, Category, Supplier, Setup) -->
+      <!-- ========================================================= -->
+      <section id="viewSettings" class="view-panel hidden-view space-y-3.5" style="padding-top: calc(64px + env(safe-area-inset-top, 0px));">
+
+        <!-- 1. Display Mode -->
+        <div class="soft-card p-4 space-y-2.5">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2B59FF]">Appearance</span>
+            <h2 class="text-base font-extrabold adaptive-title">Display Mode</h2>
+          </div>
+          <div class="grid grid-cols-3 gap-2 p-1 rounded-full sub-surface">
+            <button type="button" data-theme-choice="light" class="theme-choice-btn ios-press py-2 rounded-full text-xs font-extrabold transition">
+              ☀️ Light
+            </button>
+            <button type="button" data-theme-choice="dark" class="theme-choice-btn ios-press py-2 rounded-full text-xs font-extrabold transition">
+              🌙 Dark
+            </button>
+            <button type="button" data-theme-choice="auto" class="theme-choice-btn ios-press py-2 rounded-full text-xs font-extrabold transition">
+              ✨ Auto
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Add New Category -->
+        <div class="soft-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Inventory Grouping</span>
+              <h3 class="text-base font-extrabold adaptive-title">Add New Category</h3>
+              <p class="text-xs adaptive-sub">Auto-sync sa Google Sheet at lalabas sa Home tiles &amp; dropdowns.</p>
+            </div>
+            <span id="settingsCategoryCount" class="px-2.5 py-1 rounded-full sub-surface text-[11px] font-bold adaptive-sub tabular-nums">
+              0
+            </span>
+          </div>
+
+          <form id="addCategoryForm" class="flex gap-2">
+            <input
+              id="newCategoryNameInput"
+              type="text"
+              required
+              placeholder="e.g., VITAMINS or COSMETICS"
+              class="sub-surface flex-1 px-4 py-2.5 text-sm font-semibold rounded-full focus:border-[#E25B3A] outline-none adaptive-title"
+            />
+            <button
+              id="addCategoryBtn"
+              type="submit"
+              class="ios-press px-4 py-2.5 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] font-extrabold text-xs shrink-0"
+            >
+              + Add
+            </button>
+          </form>
+
+          <div id="settingsCategoriesChips" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- 3. Add New Supplier -->
+        <div class="soft-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#E25B3A]">Purchasing &amp; Shops</span>
+              <h3 class="text-base font-extrabold adaptive-title">Add New Supplier</h3>
+              <p class="text-xs adaptive-sub">Auto-sync sa Google Sheet para sa Column L (Supplier / Shop).</p>
+            </div>
+            <span id="settingsSupplierCount" class="px-2.5 py-1 rounded-full sub-surface text-[11px] font-bold adaptive-sub tabular-nums">
+              0
+            </span>
+          </div>
+
+          <form id="addSupplierForm" class="flex gap-2">
+            <input
+              id="newSupplierNameInput"
+              type="text"
+              required
+              placeholder="e.g., ZUELLIG or METRO DRUG"
+              class="sub-surface flex-1 px-4 py-2.5 text-sm font-semibold rounded-full focus:border-[#E25B3A] outline-none adaptive-title"
+            />
+            <button
+              id="addSupplierBtn"
+              type="submit"
+              class="ios-press px-4 py-2.5 rounded-full bg-[#E25B3A] text-white font-extrabold text-xs shrink-0"
+            >
+              + Add
+            </button>
+          </form>
+
+          <div id="settingsSuppliersChips" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- 4. Google Sheet Web App Setup -->
+        <div class="soft-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Two-Way Connection</span>
+              <h3 class="text-base font-extrabold adaptive-title">Google Sheet Web App Setup</h3>
+            </div>
+            <span id="lastSyncedText" class="text-[11px] adaptive-muted"></span>
+          </div>
+
+          <div class="space-y-2">
+            <label for="scriptUrlInput" class="block text-xs font-bold adaptive-sub">
+              Apps Script Web App URL
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="scriptUrlInput"
+                type="url"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                class="sub-surface flex-1 px-3.5 py-2 text-xs rounded-full outline-none adaptive-title"
+              />
+              <button
+                id="saveScriptUrlBtn"
+                type="button"
+                class="ios-press px-4 py-2 text-xs font-extrabold rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414]"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button
+              id="forceSyncSettingsBtn"
+              type="button"
+              class="ios-press py-3 px-3 rounded-full bg-[#96C92D] text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>Sync Now</span>
+            </button>
+            <button
+              id="copyAppsScriptBtn"
+              type="button"
+              class="ios-press py-3 px-3 rounded-full sub-surface adaptive-title font-extrabold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>Copy Script</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Persistent Fixed Liquid Glass Top Controls Across ALL Screens -->
+  <div id="globalPersistentTopBar" class="sticky-glass-top-bar flex items-center justify-between gap-2">
+    <!-- Left Control Slot: Theme Toggle (Home) OR Back Button (Sub-views) -->
+    <div class="shrink-0">
+      <button
+        id="themeModeBtn"
+        type="button"
+        aria-label="Switch Theme"
+        class="sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center adaptive-title"
+        title="Switch Light / Dark / Auto Theme"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h10" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="albumBackHomeBtn"
+        aria-label="Back to Home"
+        class="hidden sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center adaptive-title"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Center Dynamic Scroll Location Pill (Appears when scrolling down) -->
+    <div class="min-w-0 flex-1 flex justify-center pointer-events-none">
+      <span
+        id="globalScrollTitlePill"
+        class="scroll-title-pill is-hidden sticky-glass-pill px-3.5 h-9 rounded-full inline-flex items-center max-w-full truncate text-[11px] font-extrabold adaptive-title tracking-tight"
+      >
+        EDIT HUB
+      </span>
+    </div>
+
+    <!-- Right Control Slot: Context-Adaptive Action Buttons -->
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Shown on Home / Add / Settings -->
+      <button
+        id="homeSyncBtn"
+        type="button"
+        aria-label="Sync with Google Sheet"
+        class="sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center relative adaptive-title"
+        title="Sync Inventory"
+      >
+        <svg id="homeSyncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-zinc-900 absolute top-1.5 right-1.5"></span>
+      </button>
+
+      <button
+        id="heroBlankFilterCircleBtn"
+        type="button"
+        aria-label="Filter Blank Expiry"
+        class="sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center relative adaptive-title"
+        title="View Blank Expiry Items"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span id="heroBlankBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#E25B3A] text-white text-[10px] font-extrabold flex items-center justify-center absolute -top-1 -right-1 tabular-nums">0</span>
+      </button>
+
+      <!-- Shown on Products / Category Detail View -->
+      <button
+        type="button"
+        id="albumToggleBlankBtn"
+        aria-label="Filter Blank Expiry"
+        class="hidden sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center adaptive-title"
+        title="Filter Blank Expiry"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="albumSelectBtn"
+        class="hidden sticky-glass-pill ios-press px-4 h-11 rounded-full text-xs font-extrabold adaptive-title"
+      >
+        Select
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- FLOATING MULTI-SELECT ACTION BAR (RIGHT ABOVE NAVIGATION BAR)       -->
+  <!-- =================================================================== -->
+  <div id="multiSelectFloatingDock" class="hidden">
+    <div class="ios27-nav-glass rounded-[28px] p-3 space-y-2.5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelMultiSelectBtn"
+            type="button"
+            class="ios-press px-3 py-1 rounded-full sub-surface text-[11px] font-extrabold adaptive-title"
+          >
+            Cancel
+          </button>
+          <span id="selectedItemsCountBadge" class="text-xs font-extrabold text-[#E25B3A] tabular-nums">
+            0 selected
+          </span>
+        </div>
+
+        <button
+          id="selectAllVisibleBulkBtn"
+          type="button"
+          class="ios-press px-3 py-1 rounded-full sub-surface text-[11px] font-extrabold adaptive-sub"
+        >
+          Select All
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          id="bulkAssignBtn"
+          type="button"
+          class="ios-press py-2.5 px-3 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs"
+        >
+          <span>Set Category / Shop</span>
+        </button>
+
+        <button
+          id="deleteSelectedBulkBtn"
+          type="button"
+          class="ios-press py-2.5 px-3 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs"
+        >
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- EDIT PRODUCT MODAL                                                  -->
+  <!-- =================================================================== -->
+  <div id="editModalBackdrop" class="hidden fixed inset-0 z-[85] bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="soft-card w-full max-w-[400px] p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#E25B3A]">Edit MAIN SHEET Row</span>
+          <h3 class="text-base font-extrabold adaptive-title">Product Details</h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="ios-press w-9 h-9 rounded-full sub-surface flex items-center justify-center adaptive-title">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="modalProductNameInput" class="block text-xs font-bold adaptive-sub mb-1">Product / Medicine Name (Col J)</label>
+          <input
+            id="modalProductNameInput"
+            type="text"
+            class="sub-surface w-full px-3.5 py-2.5 text-sm font-bold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="modalCategorySelect" class="block text-xs font-bold adaptive-sub mb-1">Category (Col I)</label>
+            <select
+              id="modalCategorySelect"
+              class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+            ></select>
+          </div>
+
+          <div>
+            <label for="modalSupplierSelect" class="block text-xs font-bold adaptive-sub mb-1">Supplier / Shop (Col L)</label>
+            <select
+              id="modalSupplierSelect"
+              class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+            ></select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold adaptive-sub">Expiration Date (Col K)</label>
+            <button id="modalClearExpiryBtn" type="button" class="text-[11px] font-bold text-[#E25B3A]">
+              Clear Expiry
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select
+              id="modalMonthSelect"
+              class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+            >
+              <option value="">Month</option>
+              <option value="Jan">Jan</option>
+              <option value="Feb">Feb</option>
+              <option value="Mar">Mar</option>
+              <option value="Apr">Apr</option>
+              <option value="May">May</option>
+              <option value="Jun">Jun</option>
+              <option value="Jul">Jul</option>
+              <option value="Aug">Aug</option>
+              <option value="Sep">Sep</option>
+              <option value="Oct">Oct</option>
+              <option value="Nov">Nov</option>
+              <option value="Dec">Dec</option>
+            </select>
+
+            <select
+              id="modalYearSelect"
+              class="sub-surface w-full px-3 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#E25B3A] outline-none adaptive-title"
+            >
+              <option value="">Year</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Photo Uploader & Preview (Shared with Ordering App) -->
+        <div class="pt-1 border-t adaptive-divider space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold adaptive-sub">Product Photo (Ordering Grid)</label>
+            <button id="modalRemovePhotoBtn" type="button" class="hidden text-[11px] font-bold text-rose-500">
+              Remove Photo
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-2xl sub-surface overflow-hidden flex items-center justify-center shrink-0 border adaptive-divider p-1">
+              <img id="modalPhotoPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-contain rounded-xl" />
+              <svg id="modalPhotoPlaceholderIcon" class="w-6 h-6 adaptive-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <label class="ios-press w-full py-2 px-3 rounded-full bg-[#2B59FF] text-white text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span>Upload / Take Photo</span>
+                <input id="modalPhotoFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <input
+                id="modalPhotoUrlInput"
+                type="url"
+                placeholder="Or paste image URL (https://...)"
+                class="sub-surface w-full px-3 py-1.5 text-[11px] font-semibold rounded-full outline-none adaptive-title placeholder:text-slate-400"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          id="modalDeleteProductBtn"
+          type="button"
+          class="ios-press px-4 py-3 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-extrabold"
+        >
+          Delete
+        </button>
+        <button
+          id="modalSaveBtn"
+          type="button"
+          class="ios-press flex-1 py-3 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] text-xs font-extrabold shadow-sm"
+        >
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- BULK ASSIGN CATEGORY & SUPPLIER MODAL                               -->
+  <!-- =================================================================== -->
+  <div id="bulkAssignBackdrop" class="hidden fixed inset-0 z-[88] bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="soft-card w-full max-w-[400px] p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2B59FF]">Bulk Update MAIN SHEET</span>
+          <h3 id="bulkAssignTitle" class="text-base font-extrabold adaptive-title">Assign Selected Products</h3>
+        </div>
+        <button id="closeBulkAssignBtn" type="button" class="ios-press w-9 h-9 rounded-full sub-surface flex items-center justify-center adaptive-title">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="bulkCategorySelect" class="block text-xs font-bold adaptive-sub mb-1">Set Category (Col I)</label>
+          <select
+            id="bulkCategorySelect"
+            class="sub-surface w-full px-3.5 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#2B59FF] outline-none adaptive-title"
+          ></select>
+        </div>
+
+        <div>
+          <label for="bulkSupplierSelect" class="block text-xs font-bold adaptive-sub mb-1">Set Supplier / Shop (Col L)</label>
+          <select
+            id="bulkSupplierSelect"
+            class="sub-surface w-full px-3.5 py-2.5 text-sm font-semibold rounded-2xl focus:border-[#2B59FF] outline-none adaptive-title"
+          ></select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          id="cancelBulkAssignBtn"
+          type="button"
+          class="ios-press flex-1 py-3 rounded-full sub-surface adaptive-title text-xs font-extrabold"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmBulkAssignBtn"
+          type="button"
+          class="ios-press flex-1 py-3 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] text-xs font-extrabold shadow-sm"
+        >
+          Apply to Selected
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DELETE WARNING & PASSCODE (0004) MODAL                              -->
+  <!-- =================================================================== -->
+  <div id="deleteConfirmBackdrop" class="hidden fixed inset-0 z-[90] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="soft-card w-full max-w-[380px] p-5 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">
+          Permanent Deletion Warning
+        </span>
+        <h3 id="deleteConfirmTitle" class="text-base font-extrabold adaptive-title pt-1">
+          Delete Product?
+        </h3>
+        <p id="deleteConfirmDesc" class="text-xs adaptive-sub leading-relaxed">
+          Mabubura ito sa MAIN SHEET nang permanente.
+        </p>
+      </div>
+
+      <div id="bulkPasscodeBox" class="hidden space-y-1.5 pt-1">
+        <label for="bulkPasscodeInput" class="block text-xs font-extrabold text-rose-600 dark:text-rose-400">
+          Enter Passcode (0004) to Delete Multiple Items:
+        </label>
+        <input
+          id="bulkPasscodeInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          class="sub-surface w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.5em] rounded-2xl focus:border-rose-500 outline-none adaptive-title"
+        />
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          id="cancelDeleteConfirmBtn"
+          type="button"
+          class="ios-press flex-1 py-3 rounded-full sub-surface adaptive-title text-xs font-extrabold"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmDeleteActionBtn"
+          type="button"
+          class="ios-press flex-1 py-3 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow-sm"
+        >
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- iOS 27 LIQUID GLASS FLOATING BOTTOM NAVIGATION DOCK                 -->
+  <!-- =================================================================== -->
+  <nav id="bottomNavDock" aria-label="Bottom Navigation">
+    <div class="ios27-nav-glass rounded-[32px] p-1.5 relative">
+      <div class="grid grid-cols-4 relative">
+        <div id="navGlassPill" class="nav-pill-indicator absolute top-0 bottom-0 left-0 w-1/4 rounded-[26px] pointer-events-none"></div>
+
+        <button
+          type="button"
+          data-tab="home"
+          class="bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-active"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[10px] tracking-tight">Home</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="products"
+          class="bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-idle"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span class="text-[10px] tracking-tight">Products</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="add"
+          class="bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-idle"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span class="text-[10px] tracking-tight">Add Item</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="settings"
+          class="bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-idle"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[10px] tracking-tight">Settings</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const GOOGLE_SHEET_ID = "1fAkEzO0ydvo--mvtQ6CkReCnE6zUrePSHm1hJH7uVGw";
+      const GOOGLE_SHEET_TAB = "MAIN SHEET";
+      const PUBLIC_GVIZ_CSV_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(GOOGLE_SHEET_TAB)}`;
+      const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIQh-2TC9dtZHvCG6Apr67tifKOIdd08Rw5AbxHwZUUspEO3ng-xPmFDv1wt2eyyBVAQ/exec";
+      const OLD_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxBJQh6vmWmw5cae0gNG9y3defTmTIj3oEmSnGFKc2WQTdLOQWHdp2s68cF4bfXoRl3MA/exec";
+      const BULK_DELETE_PASSCODE = "0004";
+
+      const STORAGE_KEYS = {
+        ITEMS: "pharmassentials_edithub_items_v5",
+        CATEGORIES: "pharmassentials_edithub_categories_v5",
+        SUPPLIERS: "pharmassentials_edithub_suppliers_v5",
+        SCRIPT_URL: "pharmassentials_edithub_script_url_v5",
+        LAST_SYNCED: "pharmassentials_edithub_last_synced_v5",
+        THEME_MODE: "pharmassentials_edithub_theme_mode_v2",
+        PHOTO_MAP: "pharmassentials_mobile_photo_map_v1",
+      };
+
+      const DEFAULT_PRODUCT_PHOTOS = {
+        "GAVISCON DOUBLE ACTION SACHET 10ML":
+          "https://cdn.shopify.com/s/files/1/0561/7336/3387/files/Gaviscon_Double_Action_Liquid_Sachet_10ml_Box_24s.jpg?v=1700000000",
+      };
+
+      const BASE_CATEGORIES = [
+        "Milks",
+        "Drinks",
+        "Unilab",
+        "Antibiotics",
+        "Diapers",
+        "Herbals",
+        "Coffees",
+        "Others",
+      ];
+
+      const DEFAULT_ITEMS = [
+        { id: "r4-biogesic", row: 4, category: "Unilab", name: "BIOGESIC 500MG TABLET", expiry: "Dec 2026", supplier: "" },
+        { id: "r5-amoclav", row: 5, category: "Antibiotics", name: "AMOCLAV 625MG TABLET", expiry: "", supplier: "" },
+        { id: "r6-bearbrand", row: 6, category: "Milks", name: "BEAR BRAND FORTIFIED 300G", expiry: "Feb 2027", supplier: "" },
+      ];
+
+      let savedScriptUrl = loadStorage(STORAGE_KEYS.SCRIPT_URL, DEFAULT_APPS_SCRIPT_URL);
+      if (!savedScriptUrl || savedScriptUrl === OLD_APPS_SCRIPT_URL) {
+        savedScriptUrl = DEFAULT_APPS_SCRIPT_URL;
+        saveStorage(STORAGE_KEYS.SCRIPT_URL, savedScriptUrl);
+      }
+
+      let state = {
+        items: loadStorage(STORAGE_KEYS.ITEMS, DEFAULT_ITEMS),
+        customCategories: loadStorage(STORAGE_KEYS.CATEGORIES, []),
+        customSuppliers: loadStorage(STORAGE_KEYS.SUPPLIERS, []),
+        photoMap: {
+          ...DEFAULT_PRODUCT_PHOTOS,
+          ...loadStorage(STORAGE_KEYS.PHOTO_MAP, {}),
+        },
+        scriptUrl: savedScriptUrl,
+        lastSynced: loadStorage(STORAGE_KEYS.LAST_SYNCED, ""),
+        themeMode: loadStorage(STORAGE_KEYS.THEME_MODE, "auto"),
+        activeTab: "home",
+        heroSlideIndex: 0,
+        selectedCategory: "ALL",
+        searchQuery: "",
+        onlyBlankExpiry: false,
+        isSyncing: false,
+        editingItemId: null,
+        multiSelectMode: false,
+        selectedIds: new Set(),
+        pendingDeleteMode: null,
+      };
+
+      let searchDebounceTimer = null;
+      let heroCarouselTimer = null;
+      let productsRenderTaskId = 0;
+      let lastScrollState = null;
+      let scrollTicking = false;
+      let longPressTimer = null;
+      let longPressTriggered = false;
+      let pointerStartX = 0;
+      let pointerStartY = 0;
+
+      const els = {
+        themeColorMeta: document.getElementById("themeColorMeta"),
+        themeModeBtn: document.getElementById("themeModeBtn"),
+        homeHeroStage: document.getElementById("homeHeroStage"),
+        heroCarouselFlex: document.getElementById("heroCarouselFlex"),
+        randomTipBadge: document.getElementById("randomTipBadge"),
+        randomTipTitle: document.getElementById("randomTipTitle"),
+        randomTipBody: document.getElementById("randomTipBody"),
+        homeTodayDate: document.getElementById("homeTodayDate"),
+        homeGreetingTitle: document.getElementById("homeGreetingTitle"),
+        homeGreetingText: document.getElementById("homeGreetingText"),
+        homeSyncBtn: document.getElementById("homeSyncBtn"),
+        homeSyncIcon: document.getElementById("homeSyncIcon"),
+        syncStatusDot: document.getElementById("syncStatusDot"),
+        heroBlankFilterCircleBtn: document.getElementById("heroBlankFilterCircleBtn"),
+        heroBlankBadge: document.getElementById("heroBlankBadge"),
+        homeSearchInput: document.getElementById("homeSearchInput"),
+        homeSearchGoBtn: document.getElementById("homeSearchGoBtn"),
+        homeSearchPredictions: document.getElementById("homeSearchPredictions"),
+        heroTotalItemsCount: document.getElementById("heroTotalItemsCount"),
+        quickTileAllProducts: document.getElementById("quickTileAllProducts"),
+        quickTileAddNew: document.getElementById("quickTileAddNew"),
+        quickTileSettings: document.getElementById("quickTileSettings"),
+        tileTotalCountText: document.getElementById("tileTotalCountText"),
+        viewAllCategoriesBtn: document.getElementById("viewAllCategoriesBtn"),
+        homeCategoriesGrid: document.getElementById("homeCategoriesGrid"),
+
+        globalScrollTitlePill: document.getElementById("globalScrollTitlePill"),
+        albumBackHomeBtn: document.getElementById("albumBackHomeBtn"),
+        albumToggleBlankBtn: document.getElementById("albumToggleBlankBtn"),
+        albumSelectBtn: document.getElementById("albumSelectBtn"),
+        categoryAlbumHeader: document.getElementById("categoryAlbumHeader"),
+        standardProductsTopBar: document.getElementById("standardProductsTopBar"),
+        productsCountText: document.getElementById("productsCountText"),
+        multiSelectFloatingDock: document.getElementById("multiSelectFloatingDock"),
+        cancelMultiSelectBtn: document.getElementById("cancelMultiSelectBtn"),
+        selectAllVisibleBulkBtn: document.getElementById("selectAllVisibleBulkBtn"),
+        selectedItemsCountBadge: document.getElementById("selectedItemsCountBadge"),
+        bulkAssignBtn: document.getElementById("bulkAssignBtn"),
+        deleteSelectedBulkBtn: document.getElementById("deleteSelectedBulkBtn"),
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        productsSearchPredictions: document.getElementById("productsSearchPredictions"),
+        categoryPills: document.getElementById("categoryPills"),
+        blankFilterBtn: document.getElementById("blankFilterBtn"),
+        itemsListContainer: document.getElementById("itemsListContainer"),
+
+        addNewProductForm: document.getElementById("addNewProductForm"),
+        newProdName: document.getElementById("newProdName"),
+        newProdCategory: document.getElementById("newProdCategory"),
+        newProdSupplier: document.getElementById("newProdSupplier"),
+        newProdMonth: document.getElementById("newProdMonth"),
+        newProdYear: document.getElementById("newProdYear"),
+        addNewProdSubmitBtn: document.getElementById("addNewProdSubmitBtn"),
+
+        addCategoryForm: document.getElementById("addCategoryForm"),
+        newCategoryNameInput: document.getElementById("newCategoryNameInput"),
+        addCategoryBtn: document.getElementById("addCategoryBtn"),
+        settingsCategoryCount: document.getElementById("settingsCategoryCount"),
+        settingsCategoriesChips: document.getElementById("settingsCategoriesChips"),
+
+        addSupplierForm: document.getElementById("addSupplierForm"),
+        newSupplierNameInput: document.getElementById("newSupplierNameInput"),
+        addSupplierBtn: document.getElementById("addSupplierBtn"),
+        settingsSupplierCount: document.getElementById("settingsSupplierCount"),
+        settingsSuppliersChips: document.getElementById("settingsSuppliersChips"),
+
+        lastSyncedText: document.getElementById("lastSyncedText"),
+        scriptUrlInput: document.getElementById("scriptUrlInput"),
+        saveScriptUrlBtn: document.getElementById("saveScriptUrlBtn"),
+        forceSyncSettingsBtn: document.getElementById("forceSyncSettingsBtn"),
+        copyAppsScriptBtn: document.getElementById("copyAppsScriptBtn"),
+
+        navGlassPill: document.getElementById("navGlassPill"),
+        editModalBackdrop: document.getElementById("editModalBackdrop"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        modalProductNameInput: document.getElementById("modalProductNameInput"),
+        modalCategorySelect: document.getElementById("modalCategorySelect"),
+        modalSupplierSelect: document.getElementById("modalSupplierSelect"),
+        modalMonthSelect: document.getElementById("modalMonthSelect"),
+        modalYearSelect: document.getElementById("modalYearSelect"),
+        modalClearExpiryBtn: document.getElementById("modalClearExpiryBtn"),
+        modalPhotoPreviewImg: document.getElementById("modalPhotoPreviewImg"),
+        modalPhotoPlaceholderIcon: document.getElementById("modalPhotoPlaceholderIcon"),
+        modalPhotoFileInput: document.getElementById("modalPhotoFileInput"),
+        modalPhotoUrlInput: document.getElementById("modalPhotoUrlInput"),
+        modalRemovePhotoBtn: document.getElementById("modalRemovePhotoBtn"),
+        modalDeleteProductBtn: document.getElementById("modalDeleteProductBtn"),
+        modalSaveBtn: document.getElementById("modalSaveBtn"),
+
+        bulkAssignBackdrop: document.getElementById("bulkAssignBackdrop"),
+        closeBulkAssignBtn: document.getElementById("closeBulkAssignBtn"),
+        cancelBulkAssignBtn: document.getElementById("cancelBulkAssignBtn"),
+        confirmBulkAssignBtn: document.getElementById("confirmBulkAssignBtn"),
+        bulkAssignTitle: document.getElementById("bulkAssignTitle"),
+        bulkCategorySelect: document.getElementById("bulkCategorySelect"),
+        bulkSupplierSelect: document.getElementById("bulkSupplierSelect"),
+
+        deleteConfirmBackdrop: document.getElementById("deleteConfirmBackdrop"),
+        deleteConfirmTitle: document.getElementById("deleteConfirmTitle"),
+        deleteConfirmDesc: document.getElementById("deleteConfirmDesc"),
+        bulkPasscodeBox: document.getElementById("bulkPasscodeBox"),
+        bulkPasscodeInput: document.getElementById("bulkPasscodeInput"),
+        cancelDeleteConfirmBtn: document.getElementById("cancelDeleteConfirmBtn"),
+        confirmDeleteActionBtn: document.getElementById("confirmDeleteActionBtn"),
+
+        toastContainer: document.getElementById("toastContainer"),
+        views: {
+          home: document.getElementById("viewHome"),
+          products: document.getElementById("viewProducts"),
+          add: document.getElementById("viewAdd"),
+          settings: document.getElementById("viewSettings"),
+        },
+      };
+
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function applyThemeMode(mode) {
+        state.themeMode = mode || "auto";
+        saveStorage(STORAGE_KEYS.THEME_MODE, state.themeMode);
+
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const useDark = state.themeMode === "dark" || (state.themeMode === "auto" && prefersDark);
+        document.documentElement.classList.toggle("dark", useDark);
+        syncStatusBarThemeColor();
+
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-theme-choice") === state.themeMode;
+          btn.className = active
+            ? "theme-choice-btn ios-press py-2 rounded-full text-xs font-extrabold bg-[#141414] dark:bg-white text-white dark:text-[#141414] shadow-xs transition"
+            : "theme-choice-btn ios-press py-2 rounded-full text-xs font-bold adaptive-sub transition";
+        });
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        const dotColor =
+          type === "error" ? "bg-rose-400" : type === "info" ? "bg-sky-400" : "bg-[#96C92D]";
+
+        toast.className =
+          "pointer-events-auto px-4 py-2.5 rounded-full bg-[#141414]/95 text-white shadow-xl border border-white/10 text-xs font-semibold flex items-center gap-2 transition-all duration-200";
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span class="truncate">${escapeHtml(message)}</span>`;
+        els.toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.style.opacity = "1";
+          toast.style.transform = "translateY(0)";
+        });
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(-6px)";
+          setTimeout(() => toast.remove(), 200);
+        }, 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function syncStatusBarThemeColor() {
+        if (!els.themeColorMeta) return;
+        const isDark = document.documentElement.classList.contains("dark");
+        let color = isDark ? "#0B0F17" : "#EFF2F7";
+
+        if (state.activeTab === "home") {
+          color = isDark ? "#162033" : "#D5E0F2";
+        } else if (state.activeTab === "products" && state.selectedCategory !== "ALL") {
+          const vis = getCategoryTileVisual(state.selectedCategory);
+          color = isDark ? "#162033" : vis.topColor;
+        }
+        els.themeColorMeta.setAttribute("content", color);
+      }
+
+      function updateHomeGreeting() {
+        const now = new Date();
+        const hr = now.getHours();
+        let greet = "Good Morning! 👋";
+        if (hr >= 12 && hr < 18) greet = "Good Afternoon! 👋";
+        else if (hr >= 18) greet = "Good Evening! 👋";
+
+        if (els.homeGreetingTitle) els.homeGreetingTitle.textContent = greet;
+        if (els.homeTodayDate) {
+          const dateStr = now.toLocaleDateString("en-PH", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+          }).toUpperCase();
+          els.homeTodayDate.textContent = `EDIT HUB • ${dateStr}`;
+        }
+      }
+
+      const EDIT_HUB_RANDOM_TIPS = [
+        {
+          badge: "Blank Expiry Filter",
+          title: "Filter Blank Expiries!",
+          body: "Pindutin ang calendar badge sa itaas para makita agad ang mga gamot na wala pang expiry.",
+        },
+        {
+          badge: "Long-Press Multi-Select",
+          title: "Bulk Assign Suppliers!",
+          body: "I-long press ang kahit anong item para mag-multi-select at mag-assign ng Category o Supplier.",
+        },
+        {
+          badge: "Passcode Security",
+          title: "Protected Batch Delete!",
+          body: "Gamitin ang passcode 0004 kapag magbubura ng maraming items nang sabay-sabay.",
+        },
+        {
+          badge: "Custom Lists",
+          title: "Add Shops in Settings!",
+          body: "Magdagdag ng bagong Category o Supplier sa Settings tab para ma-sync agad sa Google Sheet.",
+        },
+      ];
+
+      function pickRandomHeroTip() {
+        const pick = EDIT_HUB_RANDOM_TIPS[Math.floor(Math.random() * EDIT_HUB_RANDOM_TIPS.length)];
+        if (els.randomTipBadge) els.randomTipBadge.textContent = pick.badge;
+        if (els.randomTipTitle) els.randomTipTitle.textContent = pick.title;
+        if (els.randomTipBody) els.randomTipBody.textContent = pick.body;
+      }
+
+      function setHeroSlide(idx) {
+        state.heroSlideIndex = ((idx % 4) + 4) % 4;
+        if (els.heroCarouselFlex) {
+          els.heroCarouselFlex.style.transform = `translate3d(-${state.heroSlideIndex * 100}%, 0, 0)`;
+        }
+        document.querySelectorAll(".hero-dot").forEach((dot) => {
+          const dIdx = parseInt(dot.getAttribute("data-dot"), 10);
+          dot.className = dIdx === state.heroSlideIndex
+            ? "hero-dot w-5 h-1.5 rounded-full bg-[#141414] dark:bg-white transition-all"
+            : "hero-dot w-1.5 h-1.5 rounded-full bg-[#141414]/25 dark:bg-white/25 transition-all";
+        });
+      }
+
+      function startHeroAutoCarousel() {
+        clearInterval(heroCarouselTimer);
+        heroCarouselTimer = setInterval(() => {
+          if (state.activeTab !== "home") return;
+          const next = (state.heroSlideIndex + 1) % 4;
+          if (next === 3) pickRandomHeroTip();
+          setHeroSlide(next);
+        }, 4800);
+      }
+
+      function enrichItemIndex(items) {
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          it._isBlank = !it.expiry || String(it.expiry).trim() === "";
+          it._searchBlob = `${it.name || ""} ${it.category || ""} ${it.expiry || ""} ${it.supplier || ""}`.toLowerCase();
+        }
+      }
+
+      function getAllAvailableCategories() {
+        const map = new Map();
+        BASE_CATEGORIES.forEach((c) => map.set(c.toUpperCase(), c));
+        state.customCategories.forEach((c) => {
+          const clean = (c || "").trim();
+          if (clean) map.set(clean.toUpperCase(), clean);
+        });
+        state.items.forEach((it) => {
+          const clean = (it.category || "").trim();
+          if (clean) map.set(clean.toUpperCase(), clean);
+        });
+        return Array.from(map.values());
+      }
+
+      function getAllAvailableSuppliers() {
+        const map = new Map();
+        state.customSuppliers.forEach((s) => {
+          const clean = (s || "").trim();
+          if (clean) map.set(clean.toUpperCase(), clean);
+        });
+        state.items.forEach((it) => {
+          const clean = (it.supplier || "").trim();
+          if (clean) map.set(clean.toUpperCase(), clean);
+        });
+        return Array.from(map.values()).sort();
+      }
+
+      function populateCategoryAndSupplierSelectors() {
+        const cats = getAllAvailableCategories();
+        const sups = getAllAvailableSuppliers();
+
+        const catOptionsHtml = cats
+          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join("");
+
+        const supOptionsHtml =
+          `<option value="">— Unassigned Supplier —</option>` +
+          sups.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+        if (els.newProdCategory) els.newProdCategory.innerHTML = catOptionsHtml;
+        if (els.modalCategorySelect) els.modalCategorySelect.innerHTML = catOptionsHtml;
+        if (els.newProdSupplier) els.newProdSupplier.innerHTML = supOptionsHtml;
+        if (els.modalSupplierSelect) els.modalSupplierSelect.innerHTML = supOptionsHtml;
+
+        if (els.bulkCategorySelect) {
+          els.bulkCategorySelect.innerHTML =
+            `<option value="__KEEP__">— Keep Existing Category —</option>` + catOptionsHtml;
+        }
+        if (els.bulkSupplierSelect) {
+          els.bulkSupplierSelect.innerHTML =
+            `<option value="__KEEP__">— Keep Existing Supplier —</option>` + supOptionsHtml;
+        }
+
+        if (els.settingsCategoryCount) els.settingsCategoryCount.textContent = cats.length;
+        if (els.settingsCategoriesChips) {
+          els.settingsCategoriesChips.innerHTML = cats
+            .map((c) => `<span class="px-2.5 py-1 rounded-full sub-surface text-[11px] font-bold adaptive-sub">${escapeHtml(c)}</span>`)
+            .join("");
+        }
+
+        if (els.settingsSupplierCount) els.settingsSupplierCount.textContent = sups.length;
+        if (els.settingsSuppliersChips) {
+          els.settingsSuppliersChips.innerHTML = sups.length
+            ? sups
+                .map((s) => `<span class="px-2.5 py-1 rounded-full sub-surface text-[11px] font-bold adaptive-sub">${escapeHtml(s)}</span>`)
+                .join("")
+            : `<span class="text-xs adaptive-muted">Wala pang custom suppliers. Mag-add sa itaas.</span>`;
+        }
+      }
+
+      function getCategoryTileVisual(category) {
+        const cat = (category || "").toUpperCase();
+        if (cat.includes("UNILAB")) {
+          return {
+            topColor: "#DCE8FA",
+            gradient: "linear-gradient(180deg, #DCE8FA 0%, #EBF2FC 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #00337C 0%, #0A4DA6 100%)",
+            accentHex: "#00337C",
+            tagline: "Trusted Healthcare & OTC",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <rect x="6" y="36" width="108" height="48" rx="24" fill="#00337C" stroke="#FFFFFF" stroke-width="3.5"/>
+              <text x="60" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="900" font-style="italic" font-size="22" letter-spacing="0.6">UNILAB</text>
+            </svg>`,
+          };
+        }
+        if (cat.includes("ANTIBIOTIC")) {
+          return {
+            topColor: "#FCE3EC",
+            gradient: "linear-gradient(180deg, #FCE3EC 0%, #FDF0F5 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #FFD3E5 0%, #FFA3C8 100%)",
+            accentHex: "#D44D78",
+            tagline: "Capsules & Rx Treatments",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="104" rx="34" ry="6" fill="rgba(160, 40, 80, 0.2)"/>
+              <g transform="rotate(-28 60 56)">
+                <rect x="14" y="34" width="92" height="44" rx="22" fill="#FF3B8B"/>
+                <path d="M14 56C14 43.8 23.8 34 36 34H60V78H36C23.8 78 14 68.2 14 56Z" fill="#E61C6E"/>
+                <path d="M60 34H84C96.2 34 106 43.8 106 56C106 68.2 96.2 78 84 78H60V34Z" fill="#FFD13B"/>
+                <path d="M60 56H106C106 68.2 96.2 78 84 78H60V56Z" fill="#F59E0B"/>
+                <path d="M27 43H49" stroke="rgba(255,255,255,0.7)" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+            </svg>`,
+          };
+        }
+        if (cat.includes("MILK")) {
+          return {
+            topColor: "#DCEBFE",
+            gradient: "linear-gradient(180deg, #DCEBFE 0%, #EDF4FE 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #CFE2FF 0%, #9EC5FE 100%)",
+            accentHex: "#2563EB",
+            tagline: "Infant & Adult Nutrition",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="105" rx="34" ry="7" fill="rgba(30, 64, 175, 0.2)"/>
+              <rect x="30" y="38" width="60" height="64" rx="16" fill="#FFFFFF"/>
+              <path d="M66 38H74C82.8 38 90 45.2 90 54V86C90 94.8 82.8 102 74 102H66V38Z" fill="#E2E8F0"/>
+              <rect x="30" y="58" width="60" height="26" fill="#3B82F6"/>
+              <rect x="66" y="58" width="24" height="26" fill="#2563EB"/>
+              <rect x="40" y="18" width="40" height="18" rx="7" fill="#2563EB"/>
+              <path d="M40 46V92" stroke="rgba(255,255,255,0.85)" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`,
+          };
+        }
+        if (cat.includes("DRINK")) {
+          return {
+            topColor: "#DCF7EE",
+            gradient: "linear-gradient(180deg, #DCF7EE 0%, #ECFBF6 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #CCF3E6 0%, #99E6CD 100%)",
+            accentHex: "#0D9488",
+            tagline: "Hydration & Energy Drinks",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="105" rx="32" ry="7" fill="rgba(13, 148, 136, 0.22)"/>
+              <rect x="32" y="34" width="56" height="68" rx="16" fill="#14B8A6"/>
+              <path d="M64 34H72C80.8 34 88 41.2 88 50V86C88 94.8 80.8 102 72 102H64V34Z" fill="#0D9488"/>
+              <rect x="32" y="54" width="56" height="26" fill="#CCFBF1"/>
+              <rect x="44" y="16" width="32" height="16" rx="6" fill="#0F766E"/>
+              <path d="M41 42V92" stroke="rgba(255,255,255,0.6)" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`,
+          };
+        }
+        if (cat.includes("HERBAL")) {
+          return {
+            topColor: "#E1F5E3",
+            gradient: "linear-gradient(180deg, #E1F5E3 0%, #EFFAF0 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #D1F2D6 0%, #A3E4AD 100%)",
+            accentHex: "#16A34A",
+            tagline: "Natural & Botanical Care",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="105" rx="36" ry="7" fill="rgba(22, 101, 52, 0.2)"/>
+              <path d="M60 98C60 66 84 38 108 38C108 68 88 98 60 98Z" fill="#16A34A"/>
+              <path d="M60 98C60 56 36 24 12 24C12 62 32 98 60 98Z" fill="#4ADE80"/>
+              <path d="M60 100V44" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+            </svg>`,
+          };
+        }
+        if (cat.includes("COFFEE")) {
+          return {
+            topColor: "#F5E7D6",
+            gradient: "linear-gradient(180deg, #F5E7D6 0%, #FAF2E8 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #F3DFC1 0%, #E6C394 100%)",
+            accentHex: "#92400E",
+            tagline: "Instant & Brewed Blends",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="105" rx="36" ry="7" fill="rgba(120, 53, 15, 0.22)"/>
+              <path d="M84 52H95C102.7 52 109 58.3 109 66C109 73.7 102.7 80 95 80H84" stroke="#78350F" stroke-width="9" stroke-linecap="round"/>
+              <path d="M24 42H84V74C84 89.5 71.5 102 56 102H52C36.5 102 24 89.5 24 74V42Z" fill="#92400E"/>
+              <path d="M60 42H84V74C84 89.5 71.5 102 56 102H60V42Z" fill="#78350F"/>
+              <ellipse cx="54" cy="42" rx="30" ry="8" fill="#D97706"/>
+              <path d="M44 28C44 21 48 19 46 12" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M64 28C64 21 68 19 66 12" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`,
+          };
+        }
+        if (cat.includes("DIAPER")) {
+          return {
+            topColor: "#ECE4FC",
+            gradient: "linear-gradient(180deg, #ECE4FC 0%, #F4F0FD 70%, var(--bg-canvas) 100%)",
+            cardBg: "linear-gradient(145deg, #E2D5FC 0%, #C5AEF8 100%)",
+            accentHex: "#7C3AED",
+            tagline: "Baby & Adult Comfort",
+            svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+              <ellipse cx="60" cy="105" rx="38" ry="7" fill="rgba(109, 40, 217, 0.2)"/>
+              <path d="M18 34H102V56C102 82 84 98 60 98C36 98 18 82 18 56V34Z" fill="#FFFFFF"/>
+              <path d="M60 34H102V56C102 82 84 98 60 98V34Z" fill="#EDE9FE"/>
+              <rect x="18" y="34" width="84" height="16" rx="6" fill="#8B5CF6"/>
+              <rect x="14" y="38" width="16" height="12" rx="5" fill="#6D28D9"/>
+              <rect x="90" y="38" width="16" height="12" rx="5" fill="#6D28D9"/>
+            </svg>`,
+          };
+        }
+        return {
+          topColor: "#DCE6F7",
+          gradient: "linear-gradient(180deg, #DCE6F7 0%, #ECF1FA 70%, var(--bg-canvas) 100%)",
+          cardBg: "linear-gradient(145deg, #D5E3FA 0%, #A9C7F5 100%)",
+          accentHex: "#2B59FF",
+          tagline: "Pharmacy Essentials",
+          svg: `<svg class="w-full h-full block mx-auto" viewBox="0 0 120 120" fill="none">
+            <ellipse cx="60" cy="105" rx="38" ry="7" fill="rgba(30, 58, 138, 0.22)"/>
+            <rect x="22" y="26" width="76" height="74" rx="20" fill="#2B59FF"/>
+            <path d="M64 26H78C89 26 98 35 98 46V80C98 91 89 100 78 100H64V26Z" fill="#1D44D8"/>
+            <rect x="53" y="45" width="14" height="36" rx="5" fill="#FFFFFF"/>
+            <rect x="42" y="56" width="36" height="14" rx="5" fill="#FFFFFF"/>
+          </svg>`,
+        };
+      }
+
+      function renderSearchPredictions(query, containerEl, source) {
+        if (!containerEl) return;
+        const q = (query || "").trim().toLowerCase();
+        if (!q) {
+          containerEl.classList.add("hidden");
+          containerEl.innerHTML = "";
+          return;
+        }
+
+        const matches = [];
+        for (let i = 0; i < state.items.length; i++) {
+          if ((state.items[i]._searchBlob || "").includes(q)) {
+            matches.push(state.items[i]);
+            if (matches.length >= 6) break;
+          }
+        }
+
+        if (matches.length === 0) {
+          containerEl.classList.add("hidden");
+          containerEl.innerHTML = "";
+          return;
+        }
+
+        containerEl.classList.remove("hidden");
+        containerEl.innerHTML = matches
+          .map(
+            (m) => `
+              <button
+                type="button"
+                data-pred-id="${escapeHtml(m.id)}"
+                data-pred-name="${escapeHtml(m.name)}"
+                class="search-pred-item w-full px-3 py-2.5 text-left flex items-center justify-between gap-2 hover:bg-black/5 dark:hover:bg-white/5 transition"
+              >
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-extrabold adaptive-title truncate">${escapeHtml(m.name)}</p>
+                  <p class="text-[10px] font-semibold adaptive-muted truncate">${escapeHtml(m.category)} • ${escapeHtml(m.supplier || "Unassigned")}</p>
+                </div>
+                <span class="text-[10px] font-bold text-[#2B59FF] shrink-0">${escapeHtml(m.expiry || "Edit")}</span>
+              </button>
+            `
+          )
+          .join("");
+      }
+
+      function renderHomeDashboard() {
+        const total = state.items.length;
+        const blankCount = state.items.filter((it) => it._isBlank).length;
+
+        if (els.heroTotalItemsCount) els.heroTotalItemsCount.textContent = `${total} Items`;
+        if (els.tileTotalCountText) els.tileTotalCountText.textContent = `${total} items`;
+        if (els.heroBlankBadge) els.heroBlankBadge.textContent = blankCount;
+
+        const catCounts = {};
+        getAllAvailableCategories().forEach((c) => {
+          catCounts[c.toUpperCase()] = 0;
+        });
+        state.items.forEach((it) => {
+          const c = (it.category || "Others").trim().toUpperCase();
+          catCounts[c] = (catCounts[c] || 0) + 1;
+        });
+
+        const catKeys = Object.keys(catCounts).sort();
+        if (els.homeCategoriesGrid) {
+          els.homeCategoriesGrid.innerHTML = catKeys
+            .map((cat) => {
+              const vis = getCategoryTileVisual(cat);
+              const isUnilab = cat.includes("UNILAB");
+              return `
+                <button
+                  type="button"
+                  data-cat-tile="${escapeHtml(cat)}"
+                  style="background: ${vis.cardBg};"
+                  class="home-cat-tile collection-tile-card ios-press h-[170px] p-3.5 flex flex-col justify-between text-left relative"
+                >
+                  <div class="w-full flex-1 flex items-center justify-center pointer-events-none">
+                    <div class="${isUnilab ? "w-28 h-24" : "w-24 h-24"} flex items-center justify-center">
+                      ${vis.svg}
+                    </div>
+                  </div>
+                  <div class="collection-scrim absolute inset-0 pointer-events-none"></div>
+                  <div class="relative z-10 w-full">
+                    <p class="text-sm font-extrabold text-white truncate">${escapeHtml(cat)}</p>
+                    <p class="text-[10px] font-bold text-white/80 tabular-nums">${catCounts[cat]} item(s)</p>
+                  </div>
+                </button>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // Persistent Top Controls & Scroll-Aware Center Title Pill Across ALL Screens
+      function getCurrentScreenTitleLabel() {
+        if (state.activeTab === "home") return "EDIT HUB";
+        if (state.activeTab === "products") {
+          return state.selectedCategory !== "ALL" ? state.selectedCategory : "All Products";
+        }
+        if (state.activeTab === "add") return "Add Product";
+        if (state.activeTab === "settings") return "Settings";
+        return "EDIT HUB";
+      }
+
+      function updatePersistentTopBarUI(force = false) {
+        const isHome = state.activeTab === "home";
+        const isProducts = state.activeTab === "products";
+
+        if (els.themeModeBtn) els.themeModeBtn.classList.toggle("hidden", !isHome);
+        if (els.albumBackHomeBtn) els.albumBackHomeBtn.classList.toggle("hidden", isHome);
+
+        if (els.homeSyncBtn) els.homeSyncBtn.classList.toggle("hidden", isProducts);
+        if (els.heroBlankFilterCircleBtn) els.heroBlankFilterCircleBtn.classList.toggle("hidden", isProducts);
+        if (els.albumToggleBlankBtn) els.albumToggleBlankBtn.classList.toggle("hidden", !isProducts);
+        if (els.albumSelectBtn) els.albumSelectBtn.classList.toggle("hidden", !isProducts);
+
+        if (els.albumToggleBlankBtn) {
+          els.albumToggleBlankBtn.className = isProducts
+            ? state.onlyBlankExpiry
+              ? "sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center ring-2 ring-[#E25B3A] text-[#E25B3A]"
+              : "sticky-glass-pill ios-press w-11 h-11 rounded-full flex items-center justify-center adaptive-title"
+            : "hidden";
+        }
+        if (els.albumSelectBtn && isProducts) {
+          els.albumSelectBtn.textContent = state.multiSelectMode ? "Done" : "Select";
+        }
+
+        if (els.globalScrollTitlePill) {
+          if (force) {
+            els.globalScrollTitlePill.textContent = getCurrentScreenTitleLabel();
+          }
+          const scrolled = (window.scrollY || window.pageYOffset || 0) > 28;
+          if (force || scrolled !== lastScrollState) {
+            lastScrollState = scrolled;
+            els.globalScrollTitlePill.textContent = getCurrentScreenTitleLabel();
+            els.globalScrollTitlePill.classList.toggle("is-visible", scrolled);
+            els.globalScrollTitlePill.classList.toggle("is-hidden", !scrolled);
+          }
+        }
+      }
+
+      function onWindowScrollThrottled() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updatePersistentTopBarUI(false);
+          scrollTicking = false;
+        });
+      }
+
+      // iOS 27 Apple Music-Style Full-Bleed Album Header
+      function renderCategoryAlbumHeader() {
+        if (!els.categoryAlbumHeader) return;
+
+        if (state.selectedCategory === "ALL") {
+          els.categoryAlbumHeader.classList.add("hidden");
+          els.categoryAlbumHeader.innerHTML = "";
+          if (els.standardProductsTopBar) els.standardProductsTopBar.classList.remove("hidden");
+          updatePersistentTopBarUI(true);
+          syncStatusBarThemeColor();
+          return;
+        }
+
+        if (els.standardProductsTopBar) els.standardProductsTopBar.classList.add("hidden");
+
+        const catTitle = state.selectedCategory;
+        const vis = getCategoryTileVisual(catTitle);
+        updatePersistentTopBarUI(true);
+        syncStatusBarThemeColor();
+
+        const catItems = state.items.filter((it) => (it.category || "").toUpperCase() === catTitle);
+        const blankCatCount = catItems.filter((it) => it._isBlank).length;
+
+        els.categoryAlbumHeader.classList.remove("hidden");
+        const isUnilabHeader = catTitle.includes("UNILAB");
+        els.categoryAlbumHeader.innerHTML = `
+          <div style="background: ${vis.gradient};" class="pt-3 pb-6 px-4 flex flex-col items-center text-center relative">
+            <!-- Spacer matching fixed Liquid Glass Top Controls -->
+            <div class="w-full h-11"></div>
+
+            <!-- Centered Artwork Centerpiece -->
+            <div class="my-3 ${isUnilabHeader ? "w-48 h-28" : "w-36 h-36"} flex items-center justify-center relative z-10 pointer-events-none">
+              ${vis.svg}
+            </div>
+
+            <!-- Seamless Apple Music Gradient Fade into Canvas -->
+            <div class="apple-music-fade absolute inset-x-0 bottom-0 h-44 pointer-events-none"></div>
+
+            <!-- Centered Album Typography & Action Pills -->
+            <div class="relative z-20 w-full space-y-1.5 pt-2">
+              <h2 class="text-[28px] font-extrabold adaptive-title tracking-tight leading-none">
+                ${escapeHtml(catTitle)}
+              </h2>
+              <p class="text-xs font-extrabold uppercase tracking-wider" style="color: ${vis.accentHex};">
+                PHARMASSENTIALS • ${escapeHtml(vis.tagline)}
+              </p>
+              <p class="text-[11px] font-bold adaptive-sub tabular-nums">
+                ${catItems.length} Products • ${blankCatCount} Blank Expiry
+              </p>
+
+              <div class="flex items-center justify-center gap-2.5 pt-3">
+                <button
+                  type="button"
+                  id="albumAllCatBtn"
+                  class="editorial-circle-btn ios-press px-4 py-2.5 rounded-full text-xs font-extrabold adaptive-title"
+                >
+                  All Categories
+                </button>
+
+                <button
+                  type="button"
+                  id="albumQuickAddBtn"
+                  class="ios-press px-5 py-2.5 rounded-full bg-[#141414] dark:bg-white text-white dark:text-[#141414] text-xs font-extrabold shadow-sm flex items-center gap-1.5"
+                >
+                  <span>+ Add Item</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const allBtn = document.getElementById("albumAllCatBtn");
+        if (allBtn) {
+          allBtn.addEventListener("click", () => {
+            state.selectedCategory = "ALL";
+            renderCategoryAlbumHeader();
+            renderCategoryPills();
+            renderProductsList();
+          });
+        }
+
+        const addBtn = document.getElementById("albumQuickAddBtn");
+        if (addBtn) {
+          addBtn.addEventListener("click", () => {
+            populateCategoryAndSupplierSelectors();
+            const match = getAllAvailableCategories().find((c) => c.toUpperCase() === catTitle);
+            if (match && els.newProdCategory) els.newProdCategory.value = match;
+            switchTab("add");
+          });
+        }
+      }
+
+      function renderCategoryPills() {
+        const cats = ["ALL", ...getAllAvailableCategories().map((c) => c.toUpperCase())];
+        if (!cats.includes(state.selectedCategory)) state.selectedCategory = "ALL";
+
+        els.categoryPills.innerHTML = cats
+          .map((cat) => {
+            const active = state.selectedCategory === cat;
+            const label = cat === "ALL" ? "All" : cat;
+            return `
+              <button
+                type="button"
+                data-cat="${escapeHtml(cat)}"
+                class="cat-pill ios-press px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${
+                  active
+                    ? "bg-[#141414] dark:bg-white text-white dark:text-[#141414] shadow-2xs"
+                    : "sub-surface adaptive-sub"
+                }"
+              >
+                ${escapeHtml(label)}
+              </button>
+            `;
+          })
+          .join("");
+
+        els.categoryPills.querySelectorAll(".cat-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedCategory = btn.getAttribute("data-cat");
+            renderCategoryAlbumHeader();
+            renderCategoryPills();
+            renderProductsList();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.items.filter((it) => {
+          if (state.selectedCategory !== "ALL" && (it.category || "").toUpperCase() !== state.selectedCategory) {
+            return false;
+          }
+          if (state.onlyBlankExpiry && !it._isBlank) {
+            return false;
+          }
+          if (q && !(it._searchBlob || "").includes(q)) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function enterMultiSelectMode(initialId = null) {
+        state.multiSelectMode = true;
+        if (initialId) state.selectedIds.add(initialId);
+        updateMultiSelectUI();
+        syncCardSelectionVisualsInPlace();
+      }
+
+      function exitMultiSelectMode() {
+        state.multiSelectMode = false;
+        state.selectedIds.clear();
+        updateMultiSelectUI();
+        syncCardSelectionVisualsInPlace();
+      }
+
+      function toggleItemSelection(itemId) {
+        if (!itemId) return;
+        if (state.selectedIds.has(itemId)) {
+          state.selectedIds.delete(itemId);
+        } else {
+          state.selectedIds.add(itemId);
+        }
+        updateMultiSelectUI();
+        syncCardSelectionVisualsInPlace();
+      }
+
+      function updateMultiSelectUI() {
+        if (els.multiSelectFloatingDock) {
+          els.multiSelectFloatingDock.classList.toggle("hidden", !state.multiSelectMode);
+        }
+        if (els.selectedItemsCountBadge) {
+          els.selectedItemsCountBadge.textContent = `${state.selectedIds.size} selected`;
+        }
+        if (els.albumSelectBtn && state.activeTab === "products") {
+          els.albumSelectBtn.textContent = state.multiSelectMode ? "Done" : "Select";
+        }
+      }
+
+      function syncCardSelectionVisualsInPlace() {
+        document.querySelectorAll(".product-row-card").forEach((card) => {
+          const id = card.getAttribute("data-item-id");
+          const isChecked = state.selectedIds.has(id);
+          card.classList.toggle("ring-2", isChecked);
+          card.classList.toggle("ring-rose-500", isChecked);
+          card.classList.toggle("bg-rose-500/5", isChecked);
+
+          const circle = card.querySelector(".multi-select-circle");
+          if (circle) {
+            circle.classList.toggle("hidden", !state.multiSelectMode);
+            circle.className = `multi-select-circle ${state.multiSelectMode ? "" : "hidden"} w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              isChecked
+                ? "bg-rose-600 border-rose-600 text-white"
+                : "border-stone-300 dark:border-zinc-600"
+            }`;
+            circle.innerHTML = isChecked
+              ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`
+              : "";
+          }
+        });
+      }
+
+      function normalizeProductKey(name) {
+        return (name || "").trim().toUpperCase().replace(/\s+/g, " ");
+      }
+
+      function getActualPhotoUrl(productName) {
+        const key = normalizeProductKey(productName);
+        if (state.photoMap[key]) return state.photoMap[key];
+        const compactKey = key.replace(/[^A-Z0-9]/g, "");
+        const matchedEntry = Object.entries(state.photoMap).find(
+          ([k]) => k.replace(/[^A-Z0-9]/g, "") === compactKey
+        );
+        return matchedEntry ? matchedEntry[1] : "";
+      }
+
+      function setModalPhotoPreview(url) {
+        const cleanUrl = (url || "").trim();
+        if (cleanUrl) {
+          if (els.modalPhotoPreviewImg) {
+            els.modalPhotoPreviewImg.src = cleanUrl;
+            els.modalPhotoPreviewImg.classList.remove("hidden");
+          }
+          if (els.modalPhotoPlaceholderIcon) els.modalPhotoPlaceholderIcon.classList.add("hidden");
+          if (els.modalRemovePhotoBtn) els.modalRemovePhotoBtn.classList.remove("hidden");
+        } else {
+          if (els.modalPhotoPreviewImg) {
+            els.modalPhotoPreviewImg.src = "";
+            els.modalPhotoPreviewImg.classList.add("hidden");
+          }
+          if (els.modalPhotoPlaceholderIcon) els.modalPhotoPlaceholderIcon.classList.remove("hidden");
+          if (els.modalRemovePhotoBtn) els.modalRemovePhotoBtn.classList.add("hidden");
+        }
+      }
+
+      function compressImageToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 360;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w > h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              let quality = 0.76;
+              let dataUrl = canvas.toDataURL("image/jpeg", quality);
+              while (dataUrl.length > 44000 && quality > 0.35) {
+                quality -= 0.1;
+                dataUrl = canvas.toDataURL("image/jpeg", quality);
+              }
+              resolve(dataUrl);
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function buildProductRowHtml(item) {
+        const isChecked = state.selectedIds.has(item.id);
+        const hasExpiry = Boolean(item.expiry && item.expiry.trim() !== "");
+        const hasSupplier = Boolean(item.supplier && item.supplier.trim() !== "");
+        const photoUrl = getActualPhotoUrl(item.name);
+
+        return `
+          <div
+            data-item-id="${escapeHtml(item.id)}"
+            class="product-row-card product-card-fast ios-press p-3.5 flex items-center justify-between gap-3 cursor-pointer ${
+              isChecked ? "ring-2 ring-rose-500 bg-rose-500/5" : ""
+            }"
+          >
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="multi-select-circle ${state.multiSelectMode ? "" : "hidden"} w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                isChecked
+                  ? "bg-rose-600 border-rose-600 text-white"
+                  : "border-stone-300 dark:border-zinc-600"
+              }">
+                ${
+                  isChecked
+                    ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`
+                    : ""
+                }
+              </div>
+
+              ${
+                photoUrl
+                  ? `<div class="w-12 h-12 rounded-2xl bg-white border adaptive-divider overflow-hidden flex items-center justify-center shrink-0 p-1">
+                       <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-contain" />
+                     </div>`
+                  : ""
+              }
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 text-[10px] font-extrabold rounded-full sub-surface adaptive-sub">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  ${
+                    hasExpiry
+                      ? `<span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                          Exp: ${escapeHtml(item.expiry)}
+                        </span>`
+                      : `<span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-orange-500/15 text-[#C9492A] dark:text-orange-300">
+                          Blank Expiry
+                        </span>`
+                  }
+                  ${
+                    photoUrl
+                      ? `<span class="px-2 py-0.5 text-[9px] font-extrabold rounded-full bg-[#2B59FF]/15 text-[#2B59FF] dark:text-blue-300">
+                          Photo
+                        </span>`
+                      : ""
+                  }
+                </div>
+
+                <h3 class="text-sm font-extrabold adaptive-title mt-1.5 leading-snug break-words">
+                  ${escapeHtml(item.name)}
+                </h3>
+
+                ${
+                  hasSupplier
+                    ? `<p class="text-[11px] font-semibold text-[#2B59FF] dark:text-blue-400 mt-1 truncate">
+                        Supplier: ${escapeHtml(item.supplier)}
+                      </p>`
+                    : `<p class="text-[11px] adaptive-muted mt-1">Supplier: Unassigned</p>`
+                }
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <span class="w-8 h-8 rounded-full sub-surface flex items-center justify-center adaptive-sub">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProductsList() {
+        const taskId = ++productsRenderTaskId;
+        const filtered = getFilteredProducts();
+
+        if (els.productsCountText) {
+          els.productsCountText.textContent = `${filtered.length} items`;
+        }
+
+        if (filtered.length === 0) {
+          els.itemsListContainer.innerHTML = `
+            <div class="soft-card p-7 text-center space-y-1.5">
+              <p class="text-sm font-extrabold adaptive-title">Walang nakitang produkto</p>
+              <p class="text-xs adaptive-muted">I-clear ang search o mag-add ng bagong item sa <strong>Add Item</strong> tab.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const INITIAL_BATCH = 35;
+        const CHUNK_SIZE = 70;
+        const firstSlice = filtered.slice(0, INITIAL_BATCH);
+        els.itemsListContainer.innerHTML = firstSlice.map(buildProductRowHtml).join("");
+
+        if (filtered.length <= INITIAL_BATCH) return;
+
+        let cursor = INITIAL_BATCH;
+        const appendNextChunk = () => {
+          if (taskId !== productsRenderTaskId) return;
+          const slice = filtered.slice(cursor, cursor + CHUNK_SIZE);
+          if (slice.length === 0) return;
+          els.itemsListContainer.insertAdjacentHTML("beforeend", slice.map(buildProductRowHtml).join(""));
+          cursor += CHUNK_SIZE;
+          if (cursor < filtered.length) {
+            requestAnimationFrame(appendNextChunk);
+          }
+        };
+        requestAnimationFrame(appendNextChunk);
+      }
+
+      function switchTab(tabName) {
+        if (!els.views[tabName]) return;
+        const tabOrder = ["home", "products", "add", "settings"];
+        const prevIdx = tabOrder.indexOf(state.activeTab);
+        const idx = tabOrder.indexOf(tabName);
+        const directionClass = idx >= prevIdx ? "entering-right" : "entering-left";
+
+        state.activeTab = tabName;
+
+        if (els.navGlassPill && idx >= 0) {
+          els.navGlassPill.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
+        }
+
+        updatePersistentTopBarUI(true);
+        syncStatusBarThemeColor();
+
+        document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+          const isTarget = btn.getAttribute("data-tab") === tabName;
+          btn.className = isTarget
+            ? "bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-active"
+            : "bottom-nav-btn ios-press relative z-10 py-2 flex flex-col items-center justify-center gap-0.5 nav-item-idle";
+        });
+
+        Object.keys(els.views).forEach((key) => {
+          const panel = els.views[key];
+          if (key === tabName) {
+            panel.classList.remove("hidden-view", "entering-right", "entering-left");
+            requestAnimationFrame(() => panel.classList.add(directionClass));
+          } else {
+            panel.classList.add("hidden-view");
+            panel.classList.remove("entering-right", "entering-left");
+          }
+        });
+
+        if (tabName !== "products" && state.multiSelectMode) {
+          exitMultiSelectMode();
+        } else {
+          updateMultiSelectUI();
+        }
+
+        window.scrollTo({ top: 0, behavior: "auto" });
+        updatePersistentTopBarUI(true);
+      }
+
+      function parseCsvRow(line) {
+        const result = [];
+        let current = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            result.push(current.trim());
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function parseMainSheetCsv(csvText) {
+        const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        const extracted = [];
+
+        for (let r = 3; r < lines.length; r++) {
+          const cols = parseCsvRow(lines[r]);
+          const rawCategory = cols[8] ? cols[8].trim() : "Others";
+          const rawName = cols[9] ? cols[9].trim() : "";
+          const rawExpiry = cols[10] ? cols[10].trim() : "";
+          const rawSupplier = cols[11] ? cols[11].trim() : "";
+
+          if (!rawName || rawName.toUpperCase() === "NAME" || rawName.toUpperCase() === "ITEM NAME") {
+            continue;
+          }
+
+          extracted.push({
+            id: `r${r + 1}-${rawName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+            row: r + 1,
+            category: rawCategory || "Others",
+            name: rawName,
+            expiry: rawExpiry,
+            supplier: rawSupplier,
+          });
+        }
+        return extracted;
+      }
+
+      async function syncFromGoogleSheet(silent = false) {
+        if (state.isSyncing) return;
+        state.isSyncing = true;
+
+        if (els.homeSyncBtn) els.homeSyncBtn.disabled = true;
+        if (els.homeSyncIcon) els.homeSyncIcon.classList.add("animate-spin");
+        if (els.syncStatusDot) els.syncStatusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white dark:border-zinc-900 absolute top-1.5 right-1.5 animate-pulse";
+
+        try {
+          let syncedItems = [];
+          let remoteCategories = [];
+          let remoteSuppliers = [];
+          let remotePhotos = null;
+
+          if (state.scriptUrl) {
+            const resp = await fetch(state.scriptUrl, { method: "GET" });
+            if (resp.ok) {
+              const json = await resp.json();
+              if (json && Array.isArray(json.items)) {
+                syncedItems = json.items.map((it, idx) => ({
+                  id: `r${it.row || idx + 4}-${(it.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+                  row: it.row || idx + 4,
+                  category: (it.category || "Others").trim() || "Others",
+                  name: (it.name || "").trim(),
+                  expiry: (it.expiry || "").trim(),
+                  supplier: (it.supplier || "").trim(),
+                }));
+              }
+              if (Array.isArray(json.categories)) remoteCategories = json.categories;
+              if (Array.isArray(json.suppliers)) remoteSuppliers = json.suppliers;
+              if (json.photos && typeof json.photos === "object") remotePhotos = json.photos;
+            }
+          }
+
+          if (syncedItems.length === 0) {
+            const csvResp = await fetch(PUBLIC_GVIZ_CSV_URL);
+            if (!csvResp.ok) throw new Error(`HTTP ${csvResp.status}`);
+            const csvText = await csvResp.text();
+            syncedItems = parseMainSheetCsv(csvText);
+          }
+
+          if (syncedItems.length > 0) {
+            state.items = syncedItems;
+            enrichItemIndex(state.items);
+            saveStorage(STORAGE_KEYS.ITEMS, state.items);
+          }
+
+          if (remotePhotos) {
+            state.photoMap = {
+              ...DEFAULT_PRODUCT_PHOTOS,
+              ...state.photoMap,
+              ...remotePhotos,
+            };
+            saveStorage(STORAGE_KEYS.PHOTO_MAP, state.photoMap);
+          }
+
+          if (remoteCategories.length > 0) {
+            const mergedCats = new Map();
+            [...state.customCategories, ...remoteCategories].forEach((c) => {
+              const clean = (c || "").trim();
+              if (clean) mergedCats.set(clean.toUpperCase(), clean);
+            });
+            state.customCategories = Array.from(mergedCats.values());
+            saveStorage(STORAGE_KEYS.CATEGORIES, state.customCategories);
+          }
+
+          if (remoteSuppliers.length > 0) {
+            const mergedSups = new Map();
+            [...state.customSuppliers, ...remoteSuppliers].forEach((s) => {
+              const clean = (s || "").trim();
+              if (clean) mergedSups.set(clean.toUpperCase(), clean);
+            });
+            state.customSuppliers = Array.from(mergedSups.values());
+            saveStorage(STORAGE_KEYS.SUPPLIERS, state.customSuppliers);
+          }
+
+          const nowStr = new Date().toLocaleTimeString("en-PH", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          state.lastSynced = nowStr;
+          saveStorage(STORAGE_KEYS.LAST_SYNCED, nowStr);
+
+          if (els.syncStatusDot) els.syncStatusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-zinc-900 absolute top-1.5 right-1.5";
+          if (els.lastSyncedText) els.lastSyncedText.textContent = `Synced ${nowStr}`;
+
+          populateCategoryAndSupplierSelectors();
+          renderHomeDashboard();
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+
+          if (!silent) showToast(`Synced ${state.items.length} products!`, "success");
+        } catch (err) {
+          if (els.syncStatusDot) els.syncStatusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 border-2 border-white dark:border-zinc-900 absolute top-1.5 right-1.5";
+          if (!silent) showToast("Sync failed — check Web App URL or internet.", "error");
+        } finally {
+          state.isSyncing = false;
+          if (els.homeSyncBtn) els.homeSyncBtn.disabled = false;
+          if (els.homeSyncIcon) els.homeSyncIcon.classList.remove("animate-spin");
+        }
+      }
+
+      async function postToAppsScript(payload) {
+        if (!state.scriptUrl) {
+          showToast("Saved locally (Set Web App URL in Settings to sync Sheet).", "info");
+          return { status: "local" };
+        }
+        const resp = await fetch(state.scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        const json = await resp.json();
+        if (json.status !== "ok") {
+          throw new Error(json.message || "Google Sheet update failed");
+        }
+        return json;
+      }
+
+      function openEditModal(itemId) {
+        const item = state.items.find((it) => it.id === itemId);
+        if (!item) return;
+        state.editingItemId = itemId;
+
+        populateCategoryAndSupplierSelectors();
+
+        els.modalProductNameInput.value = item.name || "";
+        els.modalCategorySelect.value = item.category || "Others";
+        els.modalSupplierSelect.value = item.supplier || "";
+
+        const parts = (item.expiry || "").trim().split(/\s+/);
+        els.modalMonthSelect.value = parts[0] || "";
+        els.modalYearSelect.value = parts[1] || "";
+
+        const existingPhoto = getActualPhotoUrl(item.name);
+        if (els.modalPhotoFileInput) els.modalPhotoFileInput.value = "";
+        if (els.modalPhotoUrlInput) {
+          els.modalPhotoUrlInput.value = existingPhoto.startsWith("data:") ? "" : existingPhoto;
+        }
+        setModalPhotoPreview(existingPhoto);
+
+        els.editModalBackdrop.classList.remove("hidden");
+      }
+
+      function closeEditModal() {
+        state.editingItemId = null;
+        els.editModalBackdrop.classList.add("hidden");
+      }
+
+      function openDeleteConfirmModal(mode) {
+        state.pendingDeleteMode = mode;
+        els.bulkPasscodeInput.value = "";
+
+        if (mode === "bulk") {
+          const count = state.selectedIds.size;
+          els.deleteConfirmTitle.textContent = `Delete ${count} Selected Product(s)?`;
+          els.deleteConfirmDesc.textContent =
+            "Warning: Mabubura nang permanente ang lahat ng napiling produkto sa MAIN SHEET.";
+          els.bulkPasscodeBox.classList.remove("hidden");
+        } else {
+          const item = state.items.find((it) => it.id === state.editingItemId);
+          els.deleteConfirmTitle.textContent = `Delete "${item ? item.name : "Product"}"?`;
+          els.deleteConfirmDesc.textContent =
+            "Warning: Mabubura ito sa MAIN SHEET nang permanente at hindi na maibabalik.";
+          els.bulkPasscodeBox.classList.add("hidden");
+        }
+
+        els.deleteConfirmBackdrop.classList.remove("hidden");
+      }
+
+      function closeDeleteConfirmModal() {
+        state.pendingDeleteMode = null;
+        els.deleteConfirmBackdrop.classList.add("hidden");
+      }
+
+      function openBulkAssignModal() {
+        if (state.selectedIds.size === 0) {
+          showToast("Pumili muna ng products.", "info");
+          return;
+        }
+        populateCategoryAndSupplierSelectors();
+        els.bulkAssignTitle.textContent = `Assign ${state.selectedIds.size} Product(s)`;
+        els.bulkCategorySelect.value = "__KEEP__";
+        els.bulkSupplierSelect.value = "__KEEP__";
+        els.bulkAssignBackdrop.classList.remove("hidden");
+      }
+
+      function closeBulkAssignModal() {
+        els.bulkAssignBackdrop.classList.add("hidden");
+      }
+
+      function getAppsScriptCodeText() {
+        return `function getOrCreateListsSheet(ss) {
+  var listSheet = ss.getSheetByName("APP_LISTS");
+  if (!listSheet) {
+    listSheet = ss.insertSheet("APP_LISTS");
+    listSheet.getRange(1, 1, 1, 2).setValues([["CUSTOM_CATEGORIES", "CUSTOM_SUPPLIERS"]]);
+    listSheet.hideSheet();
+  }
+  return listSheet;
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("MAIN SHEET");
+  if (!sheet) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: "MAIN SHEET not found", items: [] }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var lastRow = sheet.getLastRow();
+  var items = [];
+  var catSet = {};
+  var supSet = {};
+
+  if (lastRow >= 4) {
+    var values = sheet.getRange(4, 9, lastRow - 3, 4).getValues();
+    for (var i = 0; i < values.length; i++) {
+      var category = values[i][0] ? values[i][0].toString().trim() : "Others";
+      var name = values[i][1] ? values[i][1].toString().trim() : "";
+      var expiryRaw = values[i][2];
+      var supplier = values[i][3] ? values[i][3].toString().trim() : "";
+
+      if (category) catSet[category] = true;
+      if (supplier) supSet[supplier] = true;
+
+      if (name !== "") {
+        var expiryStr = "";
+        if (expiryRaw instanceof Date) {
+          expiryStr = Utilities.formatDate(expiryRaw, Session.getScriptTimeZone(), "MMM yyyy");
+        } else if (expiryRaw) {
+          expiryStr = expiryRaw.toString().trim();
+        }
+        items.push({
+          row: i + 4,
+          category: category || "Others",
+          name: name,
+          expiry: expiryStr,
+          supplier: supplier
+        });
+      }
+    }
+  }
+
+  var listSheet = ss.getSheetByName("APP_LISTS");
+  if (listSheet && listSheet.getLastRow() >= 2) {
+    var listVals = listSheet.getRange(2, 1, listSheet.getLastRow() - 1, 2).getValues();
+    for (var j = 0; j < listVals.length; j++) {
+      var cVal = listVals[j][0] ? listVals[j][0].toString().trim() : "";
+      var sVal = listVals[j][1] ? listVals[j][1].toString().trim() : "";
+      if (cVal) catSet[cVal] = true;
+      if (sVal) supSet[sVal] = true;
+    }
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: "ok",
+      items: items,
+      categories: Object.keys(catSet),
+      suppliers: Object.keys(supSet)
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      throw new Error("No POST payload received. Deploy as Web App to test.");
+    }
+    var payload = JSON.parse(e.postData.contents);
+    var action = payload.action || "";
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("MAIN SHEET");
+    if (!sheet) throw new Error("MAIN SHEET tab not found.");
+
+    if (action === "addCategory") {
+      var newCatName = (payload.category || "").toString().trim();
+      if (!newCatName) throw new Error("Category name is required.");
+      var listSheetCat = getOrCreateListsSheet(ss);
+      var lastRowCat = listSheetCat.getLastRow();
+      var existsCat = false;
+      if (lastRowCat >= 2) {
+        var existingCats = listSheetCat.getRange(2, 1, lastRowCat - 1, 1).getValues();
+        for (var c = 0; c < existingCats.length; c++) {
+          if (existingCats[c][0].toString().trim().toUpperCase() === newCatName.toUpperCase()) {
+            existsCat = true;
+            break;
+          }
+        }
+      }
+      if (!existsCat) {
+        var nextCatRow = 2;
+        if (lastRowCat >= 2) {
+          var colA = listSheetCat.getRange(2, 1, lastRowCat - 1, 1).getValues();
+          for (var a = colA.length - 1; a >= 0; a--) {
+            if (colA[a][0].toString().trim() !== "") { nextCatRow = a + 3; break; }
+          }
+        }
+        listSheetCat.getRange(nextCatRow, 1).setValue(newCatName);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", category: newCatName })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "addSupplier") {
+      var newSupName = (payload.supplier || "").toString().trim();
+      if (!newSupName) throw new Error("Supplier name is required.");
+      var listSheetSup = getOrCreateListsSheet(ss);
+      var lastRowSup = listSheetSup.getLastRow();
+      var existsSup = false;
+      if (lastRowSup >= 2) {
+        var existingSups = listSheetSup.getRange(2, 2, lastRowSup - 1, 1).getValues();
+        for (var s = 0; s < existingSups.length; s++) {
+          if (existingSups[s][0].toString().trim().toUpperCase() === newSupName.toUpperCase()) {
+            existsSup = true;
+            break;
+          }
+        }
+      }
+      if (!existsSup) {
+        var nextSupRow = 2;
+        if (lastRowSup >= 2) {
+          var colB = listSheetSup.getRange(2, 2, lastRowSup - 1, 1).getValues();
+          for (var b = colB.length - 1; b >= 0; b--) {
+            if (colB[b][0].toString().trim() !== "") { nextSupRow = b + 3; break; }
+          }
+        }
+        listSheetSup.getRange(nextSupRow, 2).setValue(newSupName);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", supplier: newSupName })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "updateProduct" || action === "updateExpiry") {
+      var originalName = (payload.originalName || payload.name || "").toString().trim().toUpperCase();
+      var newCategory = payload.category !== undefined ? payload.category.toString().trim() : null;
+      var newName = payload.name !== undefined ? payload.name.toString().trim() : null;
+      var newExpiry = (payload.expiry || "").toString().trim();
+      var newSupplier = payload.supplier !== undefined ? payload.supplier.toString().trim() : null;
+      var rowNum = parseInt(payload.row, 10);
+      var updated = false;
+
+      if (rowNum >= 4) {
+        var rowCellName = sheet.getRange(rowNum, 10).getValue().toString().trim().toUpperCase();
+        if (rowCellName === originalName) {
+          if (newCategory !== null && newCategory !== "") sheet.getRange(rowNum, 9).setValue(newCategory);
+          if (newName !== null && newName !== "") sheet.getRange(rowNum, 10).setValue(newName);
+          sheet.getRange(rowNum, 11).setValue(newExpiry);
+          if (newSupplier !== null) sheet.getRange(rowNum, 12).setValue(newSupplier);
+          updated = true;
+        }
+      }
+      if (!updated) {
+        var lastRow = sheet.getLastRow();
+        if (lastRow >= 4) {
+          var names = sheet.getRange(4, 10, lastRow - 3, 1).getValues();
+          for (var i = 0; i < names.length; i++) {
+            if (names[i][0].toString().trim().toUpperCase() === originalName) {
+              var targetRow = i + 4;
+              if (newCategory !== null && newCategory !== "") sheet.getRange(targetRow, 9).setValue(newCategory);
+              if (newName !== null && newName !== "") sheet.getRange(targetRow, 10).setValue(newName);
+              sheet.getRange(targetRow, 11).setValue(newExpiry);
+              if (newSupplier !== null) sheet.getRange(targetRow, 12).setValue(newSupplier);
+              updated = true;
+              break;
+            }
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", updated: updated })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "bulkUpdateProducts") {
+      var bulkList = payload.items || [];
+      var bulkCat = payload.category !== undefined && payload.category !== null ? payload.category.toString().trim() : null;
+      var bulkSup = payload.supplier !== undefined && payload.supplier !== null ? payload.supplier.toString().trim() : null;
+      var bulkUpdatedCount = 0;
+      var targetMap = {};
+      for (var bIdx = 0; bIdx < bulkList.length; bIdx++) {
+        var bName = (bulkList[bIdx].originalName || bulkList[bIdx].name || "").toString().trim().toUpperCase();
+        if (bName) targetMap[bName] = true;
+      }
+      var lastRowBulk = sheet.getLastRow();
+      if (lastRowBulk >= 4) {
+        var rangeBulk = sheet.getRange(4, 9, lastRowBulk - 3, 4);
+        var valsBulk = rangeBulk.getValues();
+        for (var rBulk = 0; rBulk < valsBulk.length; rBulk++) {
+          var rowProdName = valsBulk[rBulk][1] ? valsBulk[rBulk][1].toString().trim().toUpperCase() : "";
+          if (targetMap[rowProdName]) {
+            if (bulkCat !== null && bulkCat !== "") valsBulk[rBulk][0] = bulkCat;
+            if (bulkSup !== null) valsBulk[rBulk][3] = bulkSup;
+            bulkUpdatedCount++;
+          }
+        }
+        rangeBulk.setValues(valsBulk);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", updatedCount: bulkUpdatedCount })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "addProduct") {
+      var cat = (payload.category || "Others").toString().trim();
+      var prodName = (payload.name || "").toString().trim();
+      var prodExpiry = (payload.expiry || "").toString().trim();
+      var prodSupplier = (payload.supplier || "").toString().trim();
+      if (!prodName) throw new Error("Product name is required.");
+      var lastRowAll = sheet.getLastRow();
+      var insertRow = 4;
+      if (lastRowAll >= 4) {
+        var colJ = sheet.getRange(4, 10, lastRowAll - 3, 1).getValues();
+        for (var r = colJ.length - 1; r >= 0; r--) {
+          if (colJ[r][0].toString().trim() !== "") { insertRow = r + 5; break; }
+        }
+      }
+      sheet.getRange(insertRow, 9, 1, 4).setValues([[cat, prodName, prodExpiry, prodSupplier]]);
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", row: insertRow })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "deleteProduct") {
+      var delName = (payload.originalName || payload.name || "").toString().trim().toUpperCase();
+      var delRow = parseInt(payload.row, 10);
+      var deleted = false;
+      if (delRow >= 4 && sheet.getRange(delRow, 10).getValue().toString().trim().toUpperCase() === delName) {
+        sheet.getRange(delRow, 9, 1, 4).deleteCells(SpreadsheetApp.Dimension.ROWS);
+        deleted = true;
+      }
+      if (!deleted) {
+        var lastRowDel = sheet.getLastRow();
+        if (lastRowDel >= 4) {
+          var allNames = sheet.getRange(4, 10, lastRowDel - 3, 1).getValues();
+          for (var d = 0; d < allNames.length; d++) {
+            if (allNames[d][0].toString().trim().toUpperCase() === delName) {
+              sheet.getRange(d + 4, 9, 1, 4).deleteCells(SpreadsheetApp.Dimension.ROWS);
+              deleted = true;
+              break;
+            }
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", deleted: deleted })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "deleteMultipleProducts") {
+      var list = payload.items || [];
+      var deletedCount = 0;
+      var targetNames = {};
+      for (var m = 0; m < list.length; m++) {
+        var n = (list[m].originalName || list[m].name || "").toString().trim().toUpperCase();
+        if (n) targetNames[n] = true;
+      }
+      var lastRowBatch = sheet.getLastRow();
+      if (lastRowBatch >= 4) {
+        var colJNames = sheet.getRange(4, 10, lastRowBatch - 3, 1).getValues();
+        for (var rIdx = colJNames.length - 1; rIdx >= 0; rIdx--) {
+          var cellVal = colJNames[rIdx][0].toString().trim().toUpperCase();
+          if (targetNames[cellVal]) {
+            sheet.getRange(rIdx + 4, 9, 1, 4).deleteCells(SpreadsheetApp.Dimension.ROWS);
+            deletedCount++;
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", deletedCount: deletedCount })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Unknown action" })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.message })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+      }
+
+      function bindEvents() {
+        if (window.matchMedia) {
+          window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+            if (state.themeMode === "auto") applyThemeMode("auto");
+          });
+        }
+
+        if (els.themeModeBtn) {
+          els.themeModeBtn.addEventListener("click", () => {
+            const order = ["auto", "light", "dark"];
+            const next = order[(order.indexOf(state.themeMode) + 1) % order.length];
+            applyThemeMode(next);
+            showToast(`Theme: ${next.toUpperCase()}`, "info");
+          });
+        }
+
+        document.querySelectorAll(".hero-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const idx = parseInt(dot.getAttribute("data-dot"), 10) || 0;
+            if (idx === 3) pickRandomHeroTip();
+            setHeroSlide(idx);
+            startHeroAutoCarousel();
+          });
+        });
+
+        if (els.homeHeroStage) {
+          let touchStartX = 0;
+          els.homeHeroStage.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+          }, { passive: true });
+          els.homeHeroStage.addEventListener("touchend", (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) {
+              const nextSlide = ((state.heroSlideIndex + (dx < 0 ? 1 : -1)) % 4 + 4) % 4;
+              if (nextSlide === 3) pickRandomHeroTip();
+              setHeroSlide(nextSlide);
+              startHeroAutoCarousel();
+            }
+          }, { passive: true });
+        }
+
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyThemeMode(btn.getAttribute("data-theme-choice"));
+          });
+        });
+
+        document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-tab");
+            if (target === "products") {
+              state.selectedCategory = "ALL";
+              state.onlyBlankExpiry = false;
+              renderCategoryAlbumHeader();
+              renderCategoryPills();
+              renderProductsList();
+            }
+            switchTab(target);
+          });
+        });
+
+        if (els.albumBackHomeBtn) {
+          els.albumBackHomeBtn.addEventListener("click", () => {
+            if (state.activeTab === "products" && state.selectedCategory !== "ALL") {
+              state.selectedCategory = "ALL";
+              renderCategoryAlbumHeader();
+              renderCategoryPills();
+              renderProductsList();
+            }
+            switchTab("home");
+          });
+        }
+
+        window.addEventListener("scroll", onWindowScrollThrottled, { passive: true });
+
+        if (els.albumToggleBlankBtn) {
+          els.albumToggleBlankBtn.addEventListener("click", () => {
+            state.onlyBlankExpiry = !state.onlyBlankExpiry;
+            renderCategoryAlbumHeader();
+            renderCategoryPills();
+            renderProductsList();
+          });
+        }
+
+        if (els.albumSelectBtn) {
+          els.albumSelectBtn.addEventListener("click", () => {
+            if (state.multiSelectMode) exitMultiSelectMode();
+            else enterMultiSelectMode();
+          });
+        }
+
+        els.homeSyncBtn.addEventListener("click", () => syncFromGoogleSheet(false));
+        els.forceSyncSettingsBtn.addEventListener("click", () => syncFromGoogleSheet(false));
+
+        els.quickTileAllProducts.addEventListener("click", () => {
+          state.selectedCategory = "ALL";
+          state.onlyBlankExpiry = false;
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+          switchTab("products");
+        });
+
+        els.viewAllCategoriesBtn.addEventListener("click", () => {
+          state.selectedCategory = "ALL";
+          state.onlyBlankExpiry = false;
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+          switchTab("products");
+        });
+
+        els.heroBlankFilterCircleBtn.addEventListener("click", () => {
+          state.selectedCategory = "ALL";
+          state.onlyBlankExpiry = true;
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+          switchTab("products");
+        });
+
+        els.quickTileAddNew.addEventListener("click", () => switchTab("add"));
+        els.quickTileSettings.addEventListener("click", () => switchTab("settings"));
+
+        const triggerHomeSearch = () => {
+          const val = els.homeSearchInput.value;
+          if (els.homeSearchPredictions) els.homeSearchPredictions.classList.add("hidden");
+          state.searchQuery = val;
+          state.selectedCategory = "ALL";
+          els.searchInput.value = val;
+          els.clearSearchBtn.classList.toggle("hidden", !val);
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+          switchTab("products");
+        };
+
+        els.homeSearchInput.addEventListener("input", (e) => {
+          renderSearchPredictions(e.target.value, els.homeSearchPredictions, "home");
+        });
+
+        els.homeSearchGoBtn.addEventListener("click", () => {
+          els.homeSearchInput.blur();
+          triggerHomeSearch();
+        });
+
+        els.homeSearchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            els.homeSearchInput.blur();
+            triggerHomeSearch();
+          }
+        });
+
+        document.addEventListener("click", (e) => {
+          const predBtn = e.target.closest(".search-pred-item");
+          if (predBtn) {
+            const pickedId = predBtn.getAttribute("data-pred-id") || "";
+            const pickedName = predBtn.getAttribute("data-pred-name") || "";
+            if (els.homeSearchPredictions) els.homeSearchPredictions.classList.add("hidden");
+            if (els.productsSearchPredictions) els.productsSearchPredictions.classList.add("hidden");
+
+            els.homeSearchInput.value = pickedName;
+            els.searchInput.value = pickedName;
+            els.clearSearchBtn.classList.remove("hidden");
+            state.searchQuery = pickedName;
+            state.selectedCategory = "ALL";
+            renderCategoryAlbumHeader();
+            renderCategoryPills();
+            renderProductsList();
+            switchTab("products");
+            if (pickedId) openEditModal(pickedId);
+            return;
+          }
+
+          if (!e.target.closest("#homeSearchInput") && !e.target.closest("#homeSearchPredictions")) {
+            if (els.homeSearchPredictions) els.homeSearchPredictions.classList.add("hidden");
+          }
+          if (!e.target.closest("#searchInput") && !e.target.closest("#productsSearchPredictions")) {
+            if (els.productsSearchPredictions) els.productsSearchPredictions.classList.add("hidden");
+          }
+        });
+
+        els.homeCategoriesGrid.addEventListener("click", (e) => {
+          const tile = e.target.closest(".home-cat-tile");
+          if (!tile) return;
+          state.selectedCategory = tile.getAttribute("data-cat-tile");
+          state.onlyBlankExpiry = false;
+          state.searchQuery = "";
+          els.searchInput.value = "";
+          els.clearSearchBtn.classList.add("hidden");
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+          switchTab("products");
+        });
+
+        els.searchInput.addEventListener("input", (e) => {
+          const val = e.target.value;
+          els.clearSearchBtn.classList.toggle("hidden", !val);
+          renderSearchPredictions(val, els.productsSearchPredictions, "products");
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            state.searchQuery = val;
+            renderProductsList();
+          }, 40);
+        });
+
+        els.searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (els.productsSearchPredictions) els.productsSearchPredictions.classList.add("hidden");
+            clearTimeout(searchDebounceTimer);
+            state.searchQuery = els.searchInput.value;
+            renderProductsList();
+            els.searchInput.blur();
+          }
+        });
+
+        els.clearSearchBtn.addEventListener("click", () => {
+          clearTimeout(searchDebounceTimer);
+          state.searchQuery = "";
+          els.searchInput.value = "";
+          els.homeSearchInput.value = "";
+          els.clearSearchBtn.classList.add("hidden");
+          if (els.productsSearchPredictions) els.productsSearchPredictions.classList.add("hidden");
+          if (els.homeSearchPredictions) els.homeSearchPredictions.classList.add("hidden");
+          renderProductsList();
+        });
+
+        els.blankFilterBtn.addEventListener("click", () => {
+          state.onlyBlankExpiry = !state.onlyBlankExpiry;
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+        });
+
+        // Reliable Long-Press Multi-Select (with 10px jitter tolerance & zero scroll jump)
+        els.itemsListContainer.addEventListener("contextmenu", (e) => {
+          if (e.target.closest(".product-row-card")) {
+            e.preventDefault();
+          }
+        });
+
+        els.itemsListContainer.addEventListener("pointerdown", (e) => {
+          const card = e.target.closest(".product-row-card");
+          if (!card) return;
+          longPressTriggered = false;
+          pointerStartX = e.clientX;
+          pointerStartY = e.clientY;
+          const id = card.getAttribute("data-item-id");
+          clearTimeout(longPressTimer);
+          longPressTimer = setTimeout(() => {
+            longPressTriggered = true;
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) {}
+            }
+            if (!state.multiSelectMode) {
+              enterMultiSelectMode(id);
+            } else {
+              toggleItemSelection(id);
+            }
+          }, 380);
+        });
+
+        els.itemsListContainer.addEventListener("pointermove", (e) => {
+          if (!longPressTimer) return;
+          const dx = Math.abs(e.clientX - pointerStartX);
+          const dy = Math.abs(e.clientY - pointerStartY);
+          if (dx > 10 || dy > 10) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          }
+        });
+
+        const clearLongPress = () => {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+        };
+        els.itemsListContainer.addEventListener("pointerup", clearLongPress);
+        els.itemsListContainer.addEventListener("pointercancel", clearLongPress);
+
+        els.itemsListContainer.addEventListener("click", (e) => {
+          const card = e.target.closest(".product-row-card");
+          if (!card) return;
+          if (longPressTriggered) {
+            longPressTriggered = false;
+            return;
+          }
+          const id = card.getAttribute("data-item-id");
+
+          if (state.multiSelectMode) {
+            toggleItemSelection(id);
+          } else {
+            openEditModal(id);
+          }
+        });
+
+        els.cancelMultiSelectBtn.addEventListener("click", exitMultiSelectMode);
+
+        els.selectAllVisibleBulkBtn.addEventListener("click", () => {
+          const filtered = getFilteredProducts();
+          const allSelected = filtered.length > 0 && filtered.every((it) => state.selectedIds.has(it.id));
+          if (allSelected) {
+            filtered.forEach((it) => state.selectedIds.delete(it.id));
+          } else {
+            filtered.forEach((it) => state.selectedIds.add(it.id));
+          }
+          updateMultiSelectUI();
+          syncCardSelectionVisualsInPlace();
+        });
+
+        els.bulkAssignBtn.addEventListener("click", openBulkAssignModal);
+        els.closeBulkAssignBtn.addEventListener("click", closeBulkAssignModal);
+        els.cancelBulkAssignBtn.addEventListener("click", closeBulkAssignModal);
+
+        els.confirmBulkAssignBtn.addEventListener("click", async () => {
+          const catChoice = els.bulkCategorySelect.value;
+          const supChoice = els.bulkSupplierSelect.value;
+
+          if (catChoice === "__KEEP__" && supChoice === "__KEEP__") {
+            showToast("Pumili ng Category o Supplier na ia-apply.", "info");
+            return;
+          }
+
+          const targetItems = state.items.filter((it) => state.selectedIds.has(it.id));
+          if (targetItems.length === 0) {
+            closeBulkAssignModal();
+            return;
+          }
+
+          targetItems.forEach((it) => {
+            if (catChoice !== "__KEEP__") it.category = catChoice;
+            if (supChoice !== "__KEEP__") it.supplier = supChoice;
+          });
+
+          enrichItemIndex(state.items);
+          saveStorage(STORAGE_KEYS.ITEMS, state.items);
+
+          closeBulkAssignModal();
+          exitMultiSelectMode();
+          renderHomeDashboard();
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+
+          try {
+            await postToAppsScript({
+              action: "bulkUpdateProducts",
+              category: catChoice === "__KEEP__" ? null : catChoice,
+              supplier: supChoice === "__KEEP__" ? null : supChoice,
+              items: targetItems.map((it) => ({
+                row: it.row,
+                originalName: it.name,
+              })),
+            });
+            showToast(`Updated ${targetItems.length} product(s) in MAIN SHEET!`);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+
+        els.deleteSelectedBulkBtn.addEventListener("click", () => {
+          if (state.selectedIds.size === 0) {
+            showToast("Pumili muna ng products na ide-delete.", "info");
+            return;
+          }
+          openDeleteConfirmModal("bulk");
+        });
+
+        els.closeModalBtn.addEventListener("click", closeEditModal);
+        els.modalClearExpiryBtn.addEventListener("click", () => {
+          els.modalMonthSelect.value = "";
+          els.modalYearSelect.value = "";
+        });
+
+        if (els.modalPhotoFileInput) {
+          els.modalPhotoFileInput.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const compressedDataUrl = await compressImageToDataUrl(file);
+              if (els.modalPhotoUrlInput) els.modalPhotoUrlInput.value = "";
+              setModalPhotoPreview(compressedDataUrl);
+              showToast("Photo ready! Tap Save Changes.", "info");
+            } catch (err) {
+              showToast("Could not load selected image.", "error");
+            }
+          });
+        }
+
+        if (els.modalPhotoUrlInput) {
+          els.modalPhotoUrlInput.addEventListener("input", (e) => {
+            setModalPhotoPreview(e.target.value);
+          });
+        }
+
+        if (els.modalRemovePhotoBtn) {
+          els.modalRemovePhotoBtn.addEventListener("click", () => {
+            if (els.modalPhotoFileInput) els.modalPhotoFileInput.value = "";
+            if (els.modalPhotoUrlInput) els.modalPhotoUrlInput.value = "";
+            setModalPhotoPreview("");
+          });
+        }
+
+        els.modalDeleteProductBtn.addEventListener("click", () => {
+          openDeleteConfirmModal("single");
+        });
+
+        els.modalSaveBtn.addEventListener("click", async () => {
+          const item = state.items.find((it) => it.id === state.editingItemId);
+          if (!item) return;
+
+          const updatedName = els.modalProductNameInput.value.trim();
+          if (!updatedName) {
+            showToast("Product name cannot be empty.", "error");
+            return;
+          }
+
+          const updatedCategory = els.modalCategorySelect.value || "Others";
+          const updatedSupplier = els.modalSupplierSelect.value || "";
+          const m = els.modalMonthSelect.value;
+          const y = els.modalYearSelect.value;
+          const updatedExpiry = m && y ? `${m} ${y}` : m || y || "";
+
+          const originalName = item.name;
+          const oldPhotoKey = normalizeProductKey(originalName);
+          const newPhotoKey = normalizeProductKey(updatedName);
+          const previewSrc = els.modalPhotoPreviewImg && !els.modalPhotoPreviewImg.classList.contains("hidden")
+            ? els.modalPhotoPreviewImg.getAttribute("src") || ""
+            : "";
+
+          if (oldPhotoKey !== newPhotoKey) {
+            delete state.photoMap[oldPhotoKey];
+          }
+          if (previewSrc) {
+            state.photoMap[newPhotoKey] = previewSrc;
+          } else {
+            delete state.photoMap[newPhotoKey];
+          }
+          saveStorage(STORAGE_KEYS.PHOTO_MAP, state.photoMap);
+
+          item.name = updatedName;
+          item.category = updatedCategory;
+          item.supplier = updatedSupplier;
+          item.expiry = updatedExpiry;
+
+          enrichItemIndex(state.items);
+          saveStorage(STORAGE_KEYS.ITEMS, state.items);
+          closeEditModal();
+
+          renderHomeDashboard();
+          renderCategoryAlbumHeader();
+          renderCategoryPills();
+          renderProductsList();
+
+          try {
+            await postToAppsScript({
+              action: "updateProduct",
+              row: item.row,
+              originalName,
+              category: updatedCategory,
+              name: updatedName,
+              expiry: updatedExpiry,
+              supplier: updatedSupplier,
+            });
+            await postToAppsScript({
+              action: "saveProductPhoto",
+              oldProductKey: oldPhotoKey,
+              productKey: newPhotoKey,
+              photo: previewSrc,
+            });
+            showToast(`Updated "${updatedName}" & synced photo!`);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+
+        els.cancelDeleteConfirmBtn.addEventListener("click", closeDeleteConfirmModal);
+
+        els.confirmDeleteActionBtn.addEventListener("click", async () => {
+          if (state.pendingDeleteMode === "bulk") {
+            const code = els.bulkPasscodeInput.value.trim();
+            if (code !== BULK_DELETE_PASSCODE) {
+              showToast("Incorrect Passcode! Type 0004.", "error");
+              els.bulkPasscodeInput.focus();
+              return;
+            }
+
+            const toDelete = state.items.filter((it) => state.selectedIds.has(it.id));
+            state.items = state.items.filter((it) => !state.selectedIds.has(it.id));
+            saveStorage(STORAGE_KEYS.ITEMS, state.items);
+
+            closeDeleteConfirmModal();
+            exitMultiSelectMode();
+            renderHomeDashboard();
+            renderCategoryAlbumHeader();
+            renderProductsList();
+
+            try {
+              await postToAppsScript({
+                action: "deleteMultipleProducts",
+                items: toDelete.map((it) => ({ row: it.row, originalName: it.name })),
+              });
+              showToast(`Deleted ${toDelete.length} products from MAIN SHEET!`);
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          } else if (state.pendingDeleteMode === "single") {
+            const target = state.items.find((it) => it.id === state.editingItemId);
+            if (!target) {
+              closeDeleteConfirmModal();
+              return;
+            }
+
+            state.items = state.items.filter((it) => it.id !== target.id);
+            saveStorage(STORAGE_KEYS.ITEMS, state.items);
+
+            closeDeleteConfirmModal();
+            closeEditModal();
+            renderHomeDashboard();
+            renderCategoryAlbumHeader();
+            renderProductsList();
+
+            try {
+              await postToAppsScript({
+                action: "deleteProduct",
+                row: target.row,
+                originalName: target.name,
+              });
+              showToast(`Deleted "${target.name}"!`);
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          }
+        });
+
+        els.addNewProductForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = els.newProdName.value.trim();
+          if (!name) return;
+
+          const category = els.newProdCategory.value || "Others";
+          const supplier = els.newProdSupplier.value || "";
+          const m = els.newProdMonth.value;
+          const y = els.newProdYear.value;
+          const expiry = m && y ? `${m} ${y}` : m || y || "";
+
+          const tempItem = {
+            id: `temp-${Date.now()}`,
+            row: state.items.length + 4,
+            category,
+            name,
+            expiry,
+            supplier,
+          };
+
+          state.items.unshift(tempItem);
+          enrichItemIndex(state.items);
+          saveStorage(STORAGE_KEYS.ITEMS, state.items);
+
+          els.addNewProductForm.reset();
+          populateCategoryAndSupplierSelectors();
+          renderHomeDashboard();
+          renderCategoryPills();
+          renderProductsList();
+
+          try {
+            const res = await postToAppsScript({
+              action: "addProduct",
+              category,
+              name,
+              expiry,
+              supplier,
+            });
+            if (res && res.row) {
+              tempItem.row = res.row;
+              saveStorage(STORAGE_KEYS.ITEMS, state.items);
+            }
+            showToast(`Added "${name}" to MAIN SHEET!`);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+
+          switchTab("products");
+        });
+
+        els.addCategoryForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const raw = els.newCategoryNameInput.value.trim();
+          if (!raw) return;
+
+          const exists = getAllAvailableCategories().some((c) => c.toUpperCase() === raw.toUpperCase());
+          if (exists) {
+            showToast(`"${raw}" already exists.`, "info");
+            els.newCategoryNameInput.value = "";
+            return;
+          }
+
+          state.customCategories.push(raw);
+          saveStorage(STORAGE_KEYS.CATEGORIES, state.customCategories);
+          els.newCategoryNameInput.value = "";
+
+          populateCategoryAndSupplierSelectors();
+          renderHomeDashboard();
+          renderCategoryPills();
+
+          try {
+            await postToAppsScript({ action: "addCategory", category: raw });
+            showToast(`Category "${raw}" synced to Google Sheet!`);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+
+        els.addSupplierForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const raw = els.newSupplierNameInput.value.trim();
+          if (!raw) return;
+
+          const exists = getAllAvailableSuppliers().some((s) => s.toUpperCase() === raw.toUpperCase());
+          if (exists) {
+            showToast(`Supplier "${raw}" already exists.`, "info");
+            els.newSupplierNameInput.value = "";
+            return;
+          }
+
+          state.customSuppliers.push(raw);
+          saveStorage(STORAGE_KEYS.SUPPLIERS, state.customSuppliers);
+          els.newSupplierNameInput.value = "";
+
+          populateCategoryAndSupplierSelectors();
+
+          try {
+            await postToAppsScript({ action: "addSupplier", supplier: raw });
+            showToast(`Supplier "${raw}" synced to Google Sheet!`);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+
+        els.saveScriptUrlBtn.addEventListener("click", () => {
+          const url = els.scriptUrlInput.value.trim();
+          state.scriptUrl = url;
+          saveStorage(STORAGE_KEYS.SCRIPT_URL, url);
+          showToast("Web App URL saved!");
+          syncFromGoogleSheet(false);
+        });
+
+        els.copyAppsScriptBtn.addEventListener("click", () => {
+          const code = getAppsScriptCodeText();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(code)
+              .then(() => showToast("Apps Script code copied!"))
+              .catch(() => showToast("Open expiry_sync_script.gs to copy.", "info"));
+          } else {
+            showToast("Open expiry_sync_script.gs to copy.", "info");
+          }
+        });
+      }
+
+      function init() {
+        applyThemeMode(state.themeMode);
+        updateHomeGreeting();
+        enrichItemIndex(state.items);
+
+        els.scriptUrlInput.value = state.scriptUrl || "";
+        if (state.lastSynced && els.lastSyncedText) {
+          els.lastSyncedText.textContent = `Synced ${state.lastSynced}`;
+        }
+
+        populateCategoryAndSupplierSelectors();
+        renderHomeDashboard();
+        renderCategoryPills();
+        renderProductsList();
+        bindEvents();
+        pickRandomHeroTip();
+        setHeroSlide(0);
+        startHeroAutoCarousel();
+        switchTab("home");
+
+        syncFromGoogleSheet(true);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
